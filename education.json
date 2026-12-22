@@ -1,10 +1,14 @@
 [
   {
-    "period": "2022 - 2027",
-    "title": "Intelligent Computing Engineering",
-    "institution": "Autonomous University of Aguascalientes",
-    "description": "Specialized in AI and Machine Learning.",
-    "tags": ["AI", "Algorithms", "Data Science"],
+    "period": "Expected 2027",
+    "title": "B.Eng. in Intelligent Computing",
+    "institution": "Universidad Autónoma de Aguascalientes",
+    "description": "Focus on artificial intelligence and machine learning.",
+    "tags": [
+      "AI",
+      "Algorithms",
+      "Data Science"
+    ],
     "icon": "fas fa-graduation-cap"
   },
   {
@@ -12,7 +16,11 @@
     "title": "Programming Technician",
     "institution": "CBTis #168 'Francisco I. Madero'",
     "description": "Focused on software development and programming languages.",
-    "tags": ["Python", "Web Development", "C#"],
+    "tags": [
+      "Python",
+      "Web Development",
+      "C#"
+    ],
     "icon": "fas fa-laptop-code"
   },
   {
@@ -20,7 +28,11 @@
     "title": "Computing Technician",
     "institution": "Technical Secondary School #10 'Marco Antonio Barberena Cruz'",
     "description": "Fundamentals of computing and basic programming skills.",
-    "tags": ["Mathematics", "Basic Programming", "Computer Science"],
+    "tags": [
+      "Mathematics",
+      "Basic Programming",
+      "Computer Science"
+    ],
     "icon": "fas fa-school"
   }
 ]

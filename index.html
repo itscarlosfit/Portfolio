@@ -1,277 +1,152 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Portfolio profesional de Carlos Negrete, AI Engineer y Desarrollador"
-    />
-    <meta
-      name="keywords"
-      content="portfolio, desarrollador, AI engineer, Carlos Negrete"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    />
-    <link rel="stylesheet" href="style.css" />
-    <title>Portfolio | Carlos Negrete</title>
-    <link rel="icon" type="image/png" href="assets/various/favicon.png" />
-  </head>
-  <body>
-    <header>
-      <a href="#" class="logo">Carlos Negrete</a>
-
-      <div class="menu-toggle">
-        <i class="fas fa-bars"></i>
-      </div>
-
-      <nav>
-        <a href="#home" class="active">Home</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carlos Negrete — AI & Software Engineer</title>
+  <meta name="description" content="Carlos Negrete, founder of BanaCode and CoE AI intern at DYCSI. Explore BanaFit, Python automation, machine learning and cloud engineering projects.">
+  <link rel="icon" href="assets/various/favicon.png">
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.78 1.19 1.78 1.19 1.04 1.77 2.72 1.26 3.38.96.1-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.32 3.2 1.19a11 11 0 0 1 5.8 0c2.22-1.51 3.2-1.19 3.2-1.19.64 1.6.24 2.78.12 3.08a4.5 4.5 0 0 1 1.2 3.12c0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.17c0 .31.2.67.79.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.5 8.4v10H8v-10Zm1.75-5.2a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 1 0 0-3.8Zm4 5.2v10h3.3v-5.1c0-3 3.4-3.2 3.4 0v5.1h3.3v-6c0-5-5.2-5.2-6.7-2.8V9.4Z"/>
+    </symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a href="#home" class="logo" aria-label="Carlos Negrete home">CN<span>.</span></a>
+      <nav id="nav" aria-label="Main">
+        <a href="#home" aria-current="location">Home</a>
         <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
         <a href="#experience">Experience</a>
-        <a href="#courses">Courses</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#contact">Contact</a>
-
-        <!-- mueve el botón AQUÍ -->
-        <button
-          id="theme-toggle-mobile"
-          class="theme-toggle"
-          aria-label="Alternar tema"
-        >
-          <i class="fas fa-moon"></i>
-        </button>
-
-        <!-- deja la burbuja al final -->
-        <div class="nav-bubble"></div>
+        <a href="#education">Education</a>
       </nav>
-
-      <button
-        id="theme-toggle-desktop"
-        class="theme-toggle"
-        aria-label="Alternar tema"
-      >
-        <i class="fas fa-moon"></i>
-      </button>
-    </header>
-
-    <section id="home" class="home">
-      <div class="home-img">
-        <img src="assets/various/mine.jpeg" alt="Carlos Negrete" />
-      </div>
-      <div class="home-content">
-        <h1>Hey, It's <span>Carlos</span></h1>
-        <h3 class="typing-text">I'm a <span></span></h3>
-        <p>
-          <strong>Future AI Engineer | Data Science & Full-Stack Skills</strong>
-          <br /><br />
-          Student in Intelligent Computing Engineering (AI/ML/DL) + Data Science
-          Certification (Udemy). I'm looking for an internship or my first job
-          in: <br /><br />
-          ✔ Machine Learning/AI: Python, predictive models, algorithms. <br />
-          ✔ Data Science: Data analysis, visualization, and machine learning.
-          <br />
-          ✔ Web Development: Frontend & Backend (experience with GitHub
-          projects). <br />
-        </p>
-        <div class="social-icons">
-          <a href="https://www.linkedin.com/in/carlos-negrete-385680367"
-            ><i class="fa-brands fa-linkedin"></i
-          ></a>
-          <a href="https://github.com/Carlos1058"
-            ><i class="fa-brands fa-github"></i
-          ></a>
-          <a href="https://x.com/carlos1058_"
-            ><i class="fa-brands fa-x-twitter"></i
-          ></a>
-          <a href="https://www.instagram.com/carlos1058_/"
-            ><i class="fa-brands fa-instagram"></i
-          ></a>
-        </div>
-        <a href="#contact" class="btn">Hire me</a>
-      </div>
-    </section>
-
-    <section id="projects" class="projects">
-      <h2 class="section-title">My <span>Projects</span></h2>
-
-      <div class="project-filters">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="ai">AI's</button>
-        <button class="filter-btn" data-filter="web">Webs</button>
-        <button class="filter-btn" data-filter="app">Apps</button>
-      </div>
-
-      <div class="projects-container" id="projects-container"></div>
-
-      <div id="demo-modal" class="modal">
-        <div class="modal-content">
-          <span class="close-modal">&times;</span>
-          <video id="modal-video" controls>
-            Tu navegador no soporta videos HTML5.
-          </video>
-        </div>
-      </div>
-    </section>
-
-    <section id="education" class="education">
-      <h2 class="section-title">My <span>Education</span></h2>
-      <div class="timeline">
-        <div class="timeline-container" id="timeline-container"></div>
-      </div>
-    </section>
-
-    <section id="experience" class="experience">
-      <h2 class="section-title">My <span>Experience</span></h2>
-      <div class="timeline">
-        <div class="timeline-container">
-          <div class="timeline-item odd">
-            <div class="timeline-date">Jul 2025 - Present</div>
-            <div class="timeline-content">
-              <i class="fas fa-briefcase timeline-icon"></i>
-              <h3>Artificial Intelligence Consultant Intern</h3>
-              <h4>DYCSI</h4>
-              <p>
-                Developing custom machine learning models and leveraging
-                existing AI tools to generate strategic solutions. Implementing
-                prototypes and training staff.
-              </p>
-              <div class="education-tags">
-                <span class="tag">AI</span>
-                <span class="tag">Machine Learning</span>
-                <span class="tag">Data Analysis</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item even">
-            <div class="timeline-date">2024 - Present</div>
-            <div class="timeline-content">
-              <i class="fas fa-chalkboard-teacher timeline-icon"></i>
-              <h3>Programming & Math Tutor</h3>
-              <h4>SuperProf</h4>
-              <p>
-                Teaching Python and Mathematics to children, teenagers, and
-                adults, adapting study plans to each student's individual needs.
-              </p>
-              <a
-                href="https://www.superprof.mx/ir/26133375-94af32"
-                target="_blank"
-                class="btn-superprof"
-              >
-                <i class="fas fa-eye"></i> View SuperProf Profile
-              </a>
-            </div>
-          </div>
-
-          <div class="timeline-item odd">
-            <div class="timeline-date">Sep 2022 - Jul 2025</div>
-            <div class="timeline-content">
-              <i class="fas fa-cash-register timeline-icon"></i>
-              <h3>Barista & Developer</h3>
-              <h4>La Crepería FD REV</h4>
-              <p>
-                Developed "Check-Me" access control system (Python/OpenCV) to
-                streamline employee tracking, reducing check-in time by 40%.
-                Managed POS systems and inventory databases.
-              </p>
-              <div class="education-tags">
-                <span class="tag">Python</span>
-                <span class="tag">OpenCV</span>
-                <span class="tag">POS</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="courses" class="courses">
-      <h2 class="section-title">Relevant <span>Coursework</span></h2>
-
-      <div class="course-filters">
-        <label for="course-filter-select" class="sr-only"
-          >Filtrar por semestre:</label
-        >
-        <select id="course-filter-select" class="course-filter-select"></select>
-      </div>
-
-      <div class="courses-container"></div>
-    </section>
-
-    <section id="certifications" class="certifications">
-      <h2 class="section-title">My <span>Certifications</span></h2>
-
-      <div class="certifications-container" id="certifications-container"></div>
-    </section>
-
-    <section id="contact" class="contact">
-      <h2 class="section-title">Get in <span>Touch</span></h2>
-      <form
-        id="contactForm"
-        class="contact-form"
-        action="https://formspree.io/f/mdkzdnnw"
-        method="POST"
-      >
-        <div class="input-group">
-          <input type="text" name="name" placeholder="Your Name" required />
-          <input type="email" name="email" placeholder="Your Email" required />
-        </div>
-
-        <input type="text" name="_subject" placeholder="Subject" />
-        <textarea name="message" placeholder="Your Message" required></textarea>
-
-        <input type="hidden" name="_next" value="thanks.html" />
-
-        <button type="submit" class="btn">Send Message</button>
-
-        <p id="formStatus" class="form-status"></p>
-      </form>
-    </section>
-
-    <footer>
-      <p>&copy; 2025 Carlos Negrete. All rights reserved.</p>
-    </footer>
-
-    <button id="chat-toggle" class="chat-toggle-btn" aria-label="Abrir chat">
-      <i class="fas fa-comment-dots"></i>
-    </button>
-
-    <div id="chat-window" class="chat-window">
-      <div class="chat-header">
-        <h3>Nami - Chatbot</h3>
-        <button id="chat-close" class="chat-close-btn" aria-label="Cerrar chat">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-
-      <div id="chat-body" class="chat-body">
-        <div class="chat-message bot">
-          <p>
-            ¡Hola! Soy la asistente de Carlos. ¿En qué puedo ayudarte? Puedes
-            preguntar sobre sus estudios, proyectos, etc.
-          </p>
-        </div>
-      </div>
-
-      <div class="chat-input-area">
-        <input
-          type="text"
-          id="chat-input"
-          placeholder="Escribe tu mensaje..."
-        />
-        <button
-          id="chat-send"
-          class="chat-send-btn"
-          aria-label="Enviar mensaje"
-        >
-          <i class="fas fa-paper-plane"></i>
-        </button>
+      <div class="actions">
+        <button id="theme" aria-label="Toggle dark mode"><svg><use href="#moon"/></svg></button>
+        <a class="btn" href="#contact">Get in touch <svg><use href="#arrow"/></svg></a>
+        <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
       </div>
     </div>
-    <script src="script.js"></script>
-    <div class="custom-cursor"></div>
-  </body>
+  </header>
+  <main>
+    <section id="home" class="wrap">
+      <div class="intro">
+        <div class="status">Open to work</div>
+        <h1>Carlos Negrete<span>.</span></h1>
+        <p class="role">Software Engineer · AI &amp; ML</p>
+        <p class="summary">I automate finance workflows with Python at <b>DYCSI</b>. I also founded <b>BanaCode</b>, where I’m building <b>BanaFit</b>, an AI fitness coach for iOS and Android.</p>
+        <div class="actions">
+          <a class="btn primary" href="Carlos-Negrete-Resume.pdf" download>Download CV <svg><use href="#down"/></svg></a>
+          <a class="social" href="https://github.com/itscarlosfit" aria-label="GitHub"><svg><use href="#github"/></svg></a>
+          <a class="social" href="https://www.linkedin.com/in/carlos-negrete-385680367" aria-label="LinkedIn"><svg><use href="#linkedin"/></svg></a>
+        </div>
+      </div>
+      <div class="portrait">
+        <svg class="terrain" viewBox="0 0 680 500" aria-hidden="true"></svg>
+        <figure>
+          <img src="assets/various/mine.jpeg" alt="Carlos Negrete in the mountains" width="864" height="1184" fetchpriority="high">
+          <figcaption><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Aguascalientes, MX</figcaption>
+        </figure>
+        <svg class="spark" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 1v78M1 40h78M12 12l56 56M12 68l56-56"/></svg>
+      </div>
+    </section>
+    <section id="projects" class="wrap block">
+      <div class="heading">
+        <h2>Selected projects<span>.</span></h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button data-filter="all" aria-pressed="true">All</button>
+          <button data-filter="ai" aria-pressed="false">AI &amp; ML</button>
+          <button data-filter="mobile" aria-pressed="false">Mobile</button>
+          <button data-filter="web" aria-pressed="false">Web</button>
+        </div>
+      </div>
+      <div id="cards" aria-live="polite"></div>
+    </section>
+    <section id="experience" class="wrap block">
+      <h2>Experience<span>.</span></h2>
+      <article>
+        <div><h3>CoE AI Intern</h3>DYCSI · Jul 2025 – Present</div>
+        <div>
+          <p>I automate the cleanup and consolidation of invoice, account and analytics data with Python, Pandas, n8n and Google Cloud Run. Finance teams spend less time making recurring manual corrections.</p>
+          <p>I also work with an international team on a credit risk research prototype that combines audio, video and sentiment signals.</p>
+          <p>I secure cloud integrations with Google IAM, service accounts and OIDC, and demonstrate AI agents and LLM tools to business teams, executives and clients.</p>
+        </div>
+      </article>
+      <article>
+        <div><h3>Founder &amp; Software Engineer</h3>BanaCode · Jan 2026 – Present</div>
+        <p>I lead development of BanaFit across mobile, backend and cloud services. I design the architecture, document engineering decisions, manage GitHub workflows and coordinate beta testing and releases for iOS and Android.</p>
+      </article>
+      <article>
+        <div><h3>Programming &amp; Mathematics Tutor</h3><a href="https://www.superprof.mx/ir/26133375-94af32">Superprof ↗</a> / tusclases.mx · 2024 – Present</div>
+        <p>I teach around ten students, from beginners writing their first Python programs to university students working through calculus and differential equations.</p>
+      </article>
+      <article>
+        <div><h3>Barista &amp; Developer</h3>La Crepería FD REV · Sep 2022 – Jul 2025</div>
+        <p>Built Check-Me with Python and OpenCV, cutting employee check-in time by 40%. Managed point-of-sale systems and inventory databases.</p>
+      </article>
+    </section>
+    <section id="education" class="wrap block">
+      <h2>Education<span>.</span></h2>
+      <div id="degrees"></div>
+      <details open><summary>Technical skills &amp; languages</summary>
+        <article><h3>Programming</h3><p>Python, TypeScript, JavaScript, C++, SQL, Swift</p></article>
+        <article><h3>AI &amp; data</h3><p>Machine learning, Pandas, NumPy, scikit-learn, OpenCV, LLMs, AI agents, Gemini API</p></article>
+        <article><h3>Cloud &amp; backend</h3><p>GCP, Cloud Run, Supabase, Cloudflare Workers AI, n8n, AWS, REST APIs, Google IAM, OIDC, JWT</p></article>
+        <article><h3>Development</h3><p>React Native, React, Node.js, Git, GitHub, ETL</p></article>
+        <article><h3>Languages</h3><p>Spanish (native), English (working proficiency)</p></article>
+      </details>
+      <details id="certifications"><summary>Certifications &amp; training</summary><div id="credentials"></div></details>
+      <details id="courses"><summary>University coursework</summary>
+        <select aria-label="Filter by semester" id="semester"><option value="">All semesters</option></select>
+        <div id="subjects"></div>
+      </details>
+    </section>
+    <section id="contact" class="wrap block">
+      <div>
+        <h2>Get in touch<span>.</span></h2>
+        <p>Have a role or a project in mind?</p>
+        <a href="mailto:carlos1058@icloud.com">carlos1058@icloud.com ↗</a>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/carlos-negrete-385680367">LinkedIn ↗</a>
+          <a href="https://github.com/itscarlosfit">GitHub ↗</a>
+          <a href="https://x.com/carlos1058_">X ↗</a>
+          <a href="https://www.instagram.com/carlos1058_/">Instagram ↗</a>
+        </div>
+        <button id="ask">Ask Nami, my AI assistant ↗</button>
+      </div>
+      <form id="contactForm" action="https://formspree.io/f/mdkzdnnw" method="post">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Email<input type="email" name="email" required autocomplete="email"></label>
+        <label>Subject<input name="_subject"></label>
+        <label>Message<textarea required name="message" rows="4"></textarea></label>
+        <button class="btn primary">Send message <svg><use href="#arrow"/></svg></button>
+        <output></output>
+      </form>
+    </section>
+  </main>
+  <footer class="wrap">© Carlos Negrete <a href="#home">Back to top ↑</a></footer>
+  <dialog id="project" aria-labelledby="projectTitle">
+    <button class="close" aria-label="Close project"><svg><use href="#close"/></svg></button>
+    <div id="projectContent"></div>
+  </dialog>
+  <dialog id="chat" aria-labelledby="chatTitle">
+    <button class="close" aria-label="Close chat"><svg><use href="#close"/></svg></button>
+    <h3 id="chatTitle">Nami · AI assistant</h3><small>Answers may be outdated. For current experience, see my <a href="Carlos-Negrete-Resume.pdf" download>CV ↓</a>.</small>
+    <div id="messages" role="log"><p>Hi! Ask me about Carlos’s projects or experience.</p></div>
+    <form><input aria-label="Question" placeholder="Ask a question…" required><button class="btn primary">Send</button></form>
+  </dialog>
+</body>
 </html>

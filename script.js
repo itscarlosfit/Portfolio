@@ -1,742 +1,199 @@
-document.addEventListener("DOMContentLoaded", function () {
-  // -------------------------------
-  // 1. Configuración inicial
-  // -------------------------------
-  const menuToggle = document.querySelector(".menu-toggle");
-  const nav = document.querySelector("nav");
+const $ = selector => document.querySelector(selector);
+const $$ = selector => document.querySelectorAll(selector);
 
-  // Menú hamburguesa
-  menuToggle.addEventListener("click", function () {
-    this.querySelector("i").classList.toggle("fa-times");
-    nav.classList.toggle("active");
-  });
+// Draw a stack of contour lines behind the portrait.
+const terrain = $('.terrain');
+for (let i = 0; i < 38; i++) {
+  const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  const y = 192 + i * 5;
+  line.setAttribute('d', `M0 ${y + 60} C120 ${-180 + i * 16}, 180 ${580 - i * 8}, 335 ${y}
+    C490 ${12 + i * 8}, 555 ${13 + i * 17}, 680 ${y - 75}`);
+  terrain.append(line);
+}
 
-  // Cerrar menú al hacer clic en enlace
-  document.querySelectorAll("nav a").forEach((link) => {
-    link.addEventListener("click", () => {
-      // Solo cerrar si el menú móvil está activo
-      if (nav.classList.contains("active")) {
-        nav.classList.remove("active");
-        menuToggle.querySelector("i").classList.remove("fa-times");
-      }
-    });
-  });
+const theme = $('#theme');
+function syncTheme() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  theme.setAttribute('aria-pressed', dark);
+  theme.querySelector('use').setAttribute('href', dark ? '#sun' : '#moon');
+}
+syncTheme();
+theme.onclick = () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  syncTheme();
+  localStorage.setItem('theme', root.dataset.theme);
+};
 
-  // Header sticky al hacer scroll
-  window.addEventListener("scroll", function () {
-    const header = document.querySelector("header");
-    header.classList.toggle("sticky", window.scrollY > 0);
-  });
-
-  // -------------------------------
-  // 1.B. NAVEGACIÓN "GOOEY" Y SCROLL ACTIVO
-  // -------------------------------
-  const navLinks = document.querySelectorAll("nav a[href^='#']"); // Solo enlaces internos
-  const bubble = document.querySelector(".nav-bubble");
-  const sections = document.querySelectorAll("section");
-
-  function updateBubble(activeLink) {
-    if (!activeLink || !bubble) return;
-
-    // Solo ejecutar en vista de escritorio (coincide con el media query de CSS)
-    if (window.innerWidth < 996) {
-      bubble.style.opacity = "0"; // Ocultar burbuja en móvil
-      return;
-    }
-
-    bubble.style.opacity = "1";
-    bubble.style.width = `${activeLink.offsetWidth}px`;
-    bubble.style.height = `${activeLink.offsetHeight}px`;
-    bubble.style.top = `${activeLink.offsetTop}px`;
-    bubble.style.left = `${activeLink.offsetLeft}px`;
+const menu = $('#menu');
+function showMenu(open) {
+  $('#nav').classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', open);
+}
+menu.onclick = () => showMenu(!$('#nav').classList.contains('open'));
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target)) showMenu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('#nav').classList.contains('open')) {
+    showMenu(false);
+    menu.focus();
   }
-
-  // Mover la burbuja al enlace HOVER (NUEVO)
-  navLinks.forEach((link) => {
-    link.addEventListener("mouseenter", () => {
-      // Solo mover en escritorio
-      if (window.innerWidth >= 996) {
-        updateBubble(link);
-      }
-    });
-  });
-
-  // Devolver la burbuja al ACTIVO cuando el mouse sale del NAV (NUEVO)
-  nav.addEventListener("mouseleave", () => {
-    if (window.innerWidth >= 996) {
-      const activeLink = document.querySelector("nav a.active");
-      updateBubble(activeLink);
-    }
-  });
-
-  // Actualizar en scroll
-  function onScroll() {
-    let currentSection = sections[0];
-
-    sections.forEach((section) => {
-      const sectionTop = section.offsetTop - 100; // 100px offset from top
-      if (window.scrollY >= sectionTop) {
-        currentSection = section;
-      }
-    });
-
-    let activeLink;
-    navLinks.forEach((link) => {
-      link.classList.remove("active");
-      if (link.getAttribute("href") === `#${currentSection.id}`) {
-        link.classList.add("active");
-        activeLink = link;
-      }
-    });
-
-    updateBubble(activeLink);
+});
+function syncSection() {
+  const current = [...$$('main section')].reverse().find(s => s.getBoundingClientRect().top < 130);
+  for (const link of $$('#nav a')) {
+    if (link.hash === '#' + current?.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   }
+}
+window.addEventListener('scroll', syncSection, {passive:true});
+syncSection();
 
-  window.addEventListener("scroll", onScroll);
-
-  // Mover la burbuja a la posición inicial (Home) al cargar
-  // Usar un pequeño timeout para asegurar que todo esté renderizado
-  setTimeout(() => {
-    const initialActiveLink = document.querySelector("nav a.active");
-    updateBubble(initialActiveLink);
-  }, 300);
-
-  // Actualizar en redimensionar ventana (para que la burbuja se re-calcule)
-  window.addEventListener("resize", () => {
-    const activeLink = document.querySelector("nav a.active");
-    updateBubble(activeLink);
-  });
-  // --- FIN DE LA LÓGICA GOOEY ---
-
-  // -------------------------------
-  // 2. Carga de datos y configuraciones
-  // -------------------------------
-  loadProjects().then(() => {
-    setupProjectFilters();
-    setupModal();
-  });
-  loadEducation();
-  loadCertifications();
-  loadCourses();
-
-  // -------------------------------
-  // 3. Cursor personalizado
-  // -------------------------------
-  const cursor = document.createElement("div");
-  cursor.className = "custom-cursor";
-  document.body.appendChild(cursor);
-
-  document.addEventListener("mousemove", (e) => {
-    cursor.style.left = `${e.clientX}px`;
-    cursor.style.top = `${e.clientY}px`;
-  });
-
-  addHoverEffect();
-  setInterval(addHoverEffect, 2000);
-
-  // -------------------------------
-  // 4. Lógica UI y FUNCIONAL del Chatbot
-  // -------------------------------
-  const chatToggle = document.getElementById("chat-toggle");
-  const chatWindow = document.getElementById("chat-window");
-  const chatClose = document.getElementById("chat-close");
-  const chatBody = document.getElementById("chat-body");
-  const chatInput = document.getElementById("chat-input");
-  const chatSend = document.getElementById("chat-send");
-
-  // URL de tu Backend.
-  const CHAT_API_URL = "https://portfolio-backend-t6dn.onrender.com/chat";
-
-  if (
-    chatToggle &&
-    chatWindow &&
-    chatClose &&
-    chatBody &&
-    chatInput &&
-    chatSend
-  ) {
-    // Abrir chat
-    chatToggle.addEventListener("click", () => {
-      chatWindow.classList.toggle("show");
-    });
-
-    // Cerrar chat
-    chatClose.addEventListener("click", () => {
-      chatWindow.classList.remove("show");
-    });
-
-    // Enviar mensaje al hacer clic
-    chatSend.addEventListener("click", sendMessage);
-
-    // Enviar mensaje al presionar "Enter"
-    chatInput.addEventListener("keypress", (e) => {
-      if (e.key === "Enter") {
-        sendMessage();
-      }
-    });
-
-    // Función principal para enviar mensaje
-    async function sendMessage() {
-      const messageText = chatInput.value.trim();
-      if (messageText === "") return;
-
-      // 1. Muestra el mensaje del usuario en el chat
-      addMessageToChat("user", messageText);
-      chatInput.value = "";
-
-      // 2. Muestra un indicador de "escribiendo..."
-      addMessageToChat("bot", "Escribiendo...");
-
-      try {
-        // 3. Envía el mensaje al backend
-        const response = await fetch(CHAT_API_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ message: messageText }),
-        });
-
-        if (!response.ok) {
-          throw new Error("Error en la respuesta del servidor.");
-        }
-
-        const data = await response.json();
-
-        // 4. Reemplaza el "Escribiendo..." con la respuesta real
-        updateLastBotMessage(data.reply);
-      } catch (error) {
-        console.error("Error al enviar mensaje:", error);
-        // 5. Muestra un mensaje de error si falla
-        updateLastBotMessage("Lo siento, algo salió mal. Intenta de nuevo.");
-      }
-    }
-
-    // Función para añadir un mensaje (user o bot) al DOM
-    function addMessageToChat(sender, text) {
-      const messageElement = document.createElement("div");
-      messageElement.classList.add("chat-message", sender);
-      messageElement.innerHTML = `<p>${text}</p>`;
-      chatBody.appendChild(messageElement);
-      // Auto-scroll al final
-      chatBody.scrollTop = chatBody.scrollHeight;
-    }
-
-    // Función para actualizar el último mensaje del bot (para el "Escribiendo...")
-    function updateLastBotMessage(text) {
-      const lastMessage = chatBody.querySelector(
-        ".chat-message.bot:last-child"
-      );
-      if (lastMessage) {
-        lastMessage.innerHTML = `<p>${text}</p>`;
-        chatBody.scrollTop = chatBody.scrollHeight;
-      }
-    }
-  }
-
-  // -------------------------------
-  // 5. Tema oscuro/claro
-  // -------------------------------
-  const themeToggles = document.querySelectorAll(".theme-toggle"); // Selecciona AMBOS botones por su clase
-  const currentTheme = localStorage.getItem("theme") || "light";
-
-  // Aplica el tema guardado al cargar la página
-  document.documentElement.setAttribute("data-theme", currentTheme);
-  updateIcon();
-
-  // Alternar tema al hacer clic (funciona para AMBOS botones)
-  themeToggles.forEach((toggle) => {
-    toggle.addEventListener("click", () => {
-      const newTheme =
-        document.documentElement.getAttribute("data-theme") === "light"
-          ? "dark"
-          : "light";
-      document.documentElement.setAttribute("data-theme", newTheme);
-      localStorage.setItem("theme", newTheme);
-      updateIcon(); // La función updateIcon ya actualiza todos
-    });
-  });
-
-  // Actualizar icono según el tema (actualiza AMBOS botones)
-  function updateIcon() {
-    const isDark =
-      document.documentElement.getAttribute("data-theme") === "dark";
-    themeToggles.forEach((toggle) => {
-      toggle.innerHTML = isDark
-        ? '<i class="fas fa-sun"></i>'
-        : '<i class="fas fa-moon"></i>';
-      toggle.setAttribute(
-        "aria-label",
-        isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"
-      );
-    });
-  }
-
-  // -------------------------------
-  // 6. Contact Form Handling
-  // -------------------------------
-  document
-    .getElementById("contactForm")
-    ?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const form = e.target;
-      const submitBtn = form.querySelector('button[type="submit"]');
-
-      // Feedback visual
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-
-      try {
-        const response = await fetch(form.action, {
-          method: "POST",
-          body: new FormData(form),
-          headers: { Accept: "application/json" },
-        });
-
-        if (response.ok) {
-          // Redirección manual (como respaldo)
-          window.location.href = form.querySelector(
-            'input[name="_next"]'
-          ).value;
-        } else {
-          throw new Error("Form submission failed");
-        }
-      } catch (error) {
-        // Mensaje de error si falla la redirección
-        const errorMsg = document.createElement("p");
-        errorMsg.className = "form-error";
-        errorMsg.innerHTML = "⚠️ Error sending message. Please try again.";
-        form.appendChild(errorMsg);
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = "Send Message";
-      }
-    });
-}); // <-- ESTA ES LA ÚNICA LLAVE QUE CIERRA EL DOMContentLoaded
-
-// =============================================
-// DEFINICIÓN DE FUNCIONES (Van afuera del listener)
-// =============================================
-
-// -------------------------------
-// PROYECTOS (desde JSON)
-// -------------------------------
-async function loadProjects() {
+async function loadList(name, target, render) {
   try {
-    const response = await fetch("projects.json");
-    const projects = await response.json();
-    const container = document.getElementById("projects-container");
-
-    container.innerHTML = projects
-      .map(
-        (project) => `
-      <div class="project-card" data-category="${project.category}">
-        <div class="project-preview">
-          <img src="${project.image}" alt="${
-          project.alt
-        }" class="project-image">
-          <div class="project-hover">
-            <a href="${project.github}" target="_blank" class="preview-btn">
-              <i class="fab fa-github"></i> Code
-            </a>
-            ${
-              project.demo
-                ? `<button class="preview-btn demo-btn" data-demo="${
-                    project.demo
-                  }">
-                <i class="${
-                  project.live
-                    ? "fas fa-external-link-alt"
-                    : project.category === "app"
-                    ? "fas fa-mobile-alt"
-                    : "fas fa-play"
-                }"></i> 
-                ${
-                  project.live
-                    ? "Live"
-                    : project.category === "app"
-                    ? "Preview"
-                    : "Demo"
-                }
-              </button>`
-                : project.live
-                ? `<a href="${project.live}" target="_blank" class="preview-btn demo-btn">
-                <i class="fas fa-external-link-alt"></i> Live
-              </a>`
-                : ""
-            }
-          </div>
-        </div>
-        <div class="project-info">
-          <h3>${project.title}</h3>
-          <div class="project-tech">
-            ${project.tags
-              .map((tag) => `<span class="tech-tag">${tag}</span>`)
-              .join("")}
-          </div>
-          <p>${project.description}</p>
-          <div class="project-stats">
-            ${project.stats
-              .map(
-                (stat) =>
-                  `<span><i class="${stat.icon}"></i> ${stat.text}</span>`
-              )
-              .join("")}
-          </div>
-        </div>
-      </div>
-    `
-      )
-      .join("");
+    const response = await fetch(name + '.json');
+    if (!response.ok) throw new Error(response.status);
+    render(await response.json());
   } catch (error) {
-    console.error("Error loading projects:", error);
-    document.getElementById("projects-container").innerHTML = `
-      <p class="error-message">⚠️ Error loading projects. Please refresh the page.</p>
-    `;
+    console.error(name, error);
+    $(target).textContent = 'Unable to load ' + name + '. Please refresh the page.';
   }
 }
 
-// -------------------------------
-// EDUCACIÓN (desde JSON)
-// -------------------------------
-async function loadEducation() {
-  try {
-    const response = await fetch("education.json");
-    const education = await response.json();
-    const container = document.getElementById("timeline-container");
+const tags = items => '<span class="tags">' + items.map(item =>
+  `<span class="tag">${item}</span>`).join('') + '</span>';
 
-    container.innerHTML = education
-      .map(
-        (item, index) => `
-      <div class="timeline-item ${index % 2 === 0 ? "even" : "odd"}">
-        <div class="timeline-date">${item.period}</div>
-        <div class="timeline-content">
-          ${item.icon ? `<i class="${item.icon} timeline-icon"></i>` : ""}
-          <h3>${item.title}</h3>
-          <h4>${item.institution}</h4>
-          <p>${item.description}</p>
-          ${
-            item.tags
-              ? `
-            <div class="education-tags">
-              ${item.tags
-                .map((tag) => `<span class="tag">${tag}</span>`)
-                .join("")}
-            </div>
-          `
-              : ""
-          }
-        </div>
-      </div>
-    `
-      )
-      .join("");
-  } catch (error) {
-    console.error("Error loading education:", error);
-    document.getElementById("timeline-container").innerHTML = `
-      <p class="error-message">⚠️ Error loading education data.</p>
-    `;
+loadList('projects', '#cards', projects => {
+  function render(filter) {
+    const visible = projects.filter(p => filter === 'all' || p.category.includes(filter));
+    $('#cards').replaceChildren(...visible.map(p => {
+      const card = document.createElement('button');
+      card.className = 'card';
+      card.setAttribute('aria-haspopup', 'dialog');
+      card.innerHTML = `
+        <span class="cover"><img src="${p.image}" alt="" loading="lazy">
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </span>
+        <strong>${p.title}</strong>
+        <span class="description">${p.description}</span>
+        ${tags(p.tags.slice(0,3))}`;
+      card.onclick = () => showProject(p);
+      return card;
+    }));
   }
-}
-
-// -------------------------------
-// CERTIFICACIONES (nueva versión similar a proyectos)
-// -------------------------------
-async function loadCertifications() {
-  try {
-    const response = await fetch("certifications.json");
-    const certifications = await response.json();
-    const container = document.getElementById("certifications-container");
-
-    container.innerHTML = certifications
-      .map(
-        (cert) => `
-      <div class="project-card">
-        <div class="project-preview">
-          <img src="${cert.badge}" alt="${cert.title || "Certification badge"}" 
-               class="project-image" onerror="this.src='assets/various/error-default.jpg'">
-          <div class="project-hover">
-            <a href="${
-              cert.url
-            }" target="_blank" rel="noopener" class="preview-btn demo-btn">
-              <i class="fas fa-external-link-alt"></i> View Certificate
-            </a>
-          </div>
-        </div>
-        <div class="project-info">
-          <h3>${cert.title || "Certification"}</h3>
-          <div class="project-tech">
-            ${cert.skills
-              .map((skill) => `<span class="tech-tag">${skill}</span>`)
-              .join("")}
-          </div>
-          <p>Issued by ${cert.platform} in ${cert.date}</p>
-          <div class="project-stats">
-            <span><i class="${getPlatformIconClass(cert.platform)}"></i> ${
-          cert.platform
-        }</span>
-          </div>
-        </div>
-      </div>
-    `
-      )
-      .join("");
-  } catch (error) {
-    console.error("Failed to load certifications:", error);
-    document.getElementById("certifications-container").innerHTML = `
-      <div class="error-message">
-        <i class="fas fa-exclamation-triangle"></i>
-        <p>Could not load certifications. <button onclick="loadCertifications()">Retry</button></p>
-      </div>
-    `;
+  render('all');
+  const filters = $$('.filters button');
+  for (const filter of filters) {
+    filter.onclick = () => {
+      for (const button of filters) button.setAttribute('aria-pressed', filter === button);
+      render(filter.dataset.filter);
+    };
   }
-}
+});
 
-function getPlatformIconClass(platform) {
-  const platformIcons = {
-    Coursera: "fas fa-university",
-    Udemy: "fab fa-udemy",
-    "Amazon Web Services": "fab fa-aws",
-    default: "fas fa-certificate",
+function showProject(p) {
+  $('#projectContent').innerHTML = `
+    <h3 id="projectTitle">${p.title}</h3>
+    <p>${p.details}</p>
+    ${p.extra ? '<p>' + p.extra + '</p>' : ''}
+    ${p.illustration ? '<p><small>Cover image is a concept illustration.</small></p>' : ''}
+    ${tags(p.tags)}
+    ${p.demo ? '<video controls playsinline preload="metadata" src="' + p.demo + '"></video>' : ''}
+    ${p.github ? '<a class="btn" href="' + p.github + '">View on GitHub ↗</a>' : ''}`;
+  $('#project').showModal();
+}
+$('#project').onclose = () => $('#projectContent').replaceChildren();
+for (const dialog of $$('dialog')) {
+  dialog.querySelector('.close').onclick = () => dialog.close();
+  dialog.onclick = e => {
+    if (e.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
   };
-  return platformIcons[platform] || platformIcons.default;
 }
 
-// -------------------------------
-// FILTRADO DE PROYECTOS
-// -------------------------------
-function setupProjectFilters() {
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const projectCards = document.querySelectorAll(".project-card");
+loadList('education', '#degrees', degrees => {
+  $('#degrees').innerHTML = degrees.map(d => `
+    <article>
+      <div><h3>${d.title}</h3>${d.period}</div>
+      <div><b>${d.institution}</b><p>${d.description}</p></div>
+    </article>`).join('');
+});
 
-  function filterProjects(category) {
-    projectCards.forEach((card) => {
-      const cardCategory = card.dataset.category;
-      if (category === "all" || cardCategory === category) {
-        card.style.display = "block";
-        setTimeout(() => {
-          card.style.opacity = "1";
-          card.style.transform = "translateY(0)";
-        }, 50);
-      } else {
-        card.style.opacity = "0";
-        card.style.transform = "translateY(20px)";
-        setTimeout(() => {
-          card.style.display = "none";
-        }, 300);
-      }
-    });
+loadList('certifications', '#credentials', credentials => {
+  $('#credentials').innerHTML = credentials.map(c => {
+    const training = c.date === 'progress';
+    const linkText = c.url.includes('/certificate/') ? 'View certificate' : 'Course page';
+    return `<article>
+      <div><h3>${c.title}</h3>${c.platform} · ${training ? 'In progress' : c.date}
+        <p><a href="${c.url}">${linkText} ↗</a></p>
+      </div>
+      <div><img loading="lazy" src="${c.badge}" alt="">${tags(c.skills)}</div>
+    </article>`;
+  }).join('');
+});
+
+loadList('courses', '#subjects', courses => {
+  const select = $('#semester');
+  for (const year of new Set(courses.map(c => c.year))) select.add(new Option(year, year));
+  function render() {
+    $('#subjects').innerHTML = courses.filter(c => !select.value || c.year === select.value)
+      .map(c => `<article><div><h3>${c.name}</h3>${c.year}</div>
+        <div>${c.description}${tags(c.skills)}</div></article>`).join('');
   }
+  select.onchange = render;
+  render();
+});
 
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", function () {
-      filterButtons.forEach((btn) => btn.classList.remove("active"));
-      this.classList.add("active");
-      filterProjects(this.dataset.filter);
-    });
-  });
-}
-
-// -------------------------------
-// MODAL PARA DEMOS
-// -------------------------------
-function setupModal() {
-  const modal = document.getElementById("demo-modal");
-  const modalVideo = document.getElementById("modal-video");
-  const closeModal = document.querySelector(".close-modal");
-
-  // Delegación de eventos para botones dinámicos
-  document.addEventListener("click", function (e) {
-    const demoBtn = e.target.closest(".demo-btn");
-    if (demoBtn && demoBtn.dataset.demo) {
-      e.preventDefault();
-      modal.style.display = "block";
-      modalVideo.src = demoBtn.dataset.demo;
-      document.body.style.overflow = "hidden";
-    }
-  });
-
-  closeModal.addEventListener("click", function () {
-    modal.style.display = "none";
-    modalVideo.pause();
-    document.body.style.overflow = "auto";
-  });
-
-  window.addEventListener("click", function (e) {
-    if (e.target === modal) {
-      modal.style.display = "none";
-      modalVideo.pause();
-      document.body.style.overflow = "auto";
-    }
-  });
-}
-
-// -------------------------------
-// CURSOR PERSONALIZADO
-// -------------------------------
-function addHoverEffect() {
-  const cursor = document.querySelector(".custom-cursor");
-  document
-    .querySelectorAll("a, button, .btn, input, textarea, [onclick]")
-    .forEach((el) => {
-      el.addEventListener("mouseenter", () => cursor.classList.add("active"));
-      el.addEventListener("mouseleave", () =>
-        cursor.classList.remove("active")
-      );
-    });
-}
-
-// -------------------------------
-// CURSOS (Dropdown)
-// -------------------------------
-async function loadCourses() {
+$('#contactForm').onsubmit = async e => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const button = form.querySelector('button');
+  const status = form.querySelector('output');
+  button.disabled = true;
+  status.textContent = 'Sending…';
   try {
-    const response = await fetch("courses.json");
-    const courses = await response.json();
-    const container = document.querySelector(".courses-container");
-    const filterSelect = document.getElementById("course-filter-select");
-
-    // Limpiar opciones existentes
-    filterSelect.innerHTML = "";
-
-    // Obtener semestres únicos y ordenarlos
-    const semesterMap = new Map();
-    courses.forEach((course) => {
-      const semesterNum = course.year.match(/\d+/)?.[0] || 0;
-      const id = course.year.toLowerCase().split(" ")[0]; // "1st", "2nd", etc.
-      if (!semesterMap.has(id)) {
-        semesterMap.set(id, {
-          id,
-          text: course.year,
-          num: parseInt(semesterNum),
-        });
-      }
+    const response = await fetch(form.action, {
+      method:'POST', body:new FormData(form), headers:{Accept:'application/json'}
     });
-    const semesters = Array.from(semesterMap.values()).sort(
-      (a, b) => a.num - b.num
-    );
-
-    // Generar opciones para el dropdown
-    // 1. Añadir la opción "All"
-    const allOption = document.createElement("option");
-    allOption.value = "all";
-    allOption.textContent = "All";
-    filterSelect.appendChild(allOption);
-
-    // 2. Añadir opciones para cada semestre
-    semesters.forEach((semester) => {
-      const option = document.createElement("option");
-      option.value = semester.id;
-      option.textContent = semester.text;
-      filterSelect.appendChild(option);
-    });
-
-    // Actualizar contadores en el dropdown
-    updateCourseCounts(courses, semesters);
-
-    // Renderizar todas las tarjetas de cursos
-    container.innerHTML = courses
-      .map((course) => {
-        const semesterId = course.year.toLowerCase().split(" ")[0];
-        return `
-        <div class="course-card" data-semester="${semesterId}">
-          <h3>${course.name}</h3>
-          <p class="course-semester">${course.year}</p>
-          ${
-            course.description
-              ? `<p class="course-description">${course.description}</p>`
-              : ""
-          }
-          <div class="course-skills">
-            ${course.skills
-              .map((skill) => `<span class="tech-tag">${skill}</span>`)
-              .join("")}
-          </div>
-          ${
-            course.category
-              ? `<span class="course-category">${course.category}</span>`
-              : ""
-          }
-        </div>
-      `;
-      })
-      .join("");
-
-    // --- LÓGICA DE FILTRO INICIAL ---
-    const lastSemester =
-      semesters.length > 0 ? semesters[semesters.length - 1] : null;
-    if (lastSemester) {
-      filterSelect.value = lastSemester.id;
-      filterCourses(lastSemester.id);
-    } else {
-      filterCourses("all");
-    }
-
-    // Configurar el event listener para el dropdown
-    setupCourseFilters();
-  } catch (error) {
-    console.error("Error loading courses:", error);
-    document.querySelector(".courses-container").innerHTML = `
-      <p class="error-message">⚠️ Error loading courses. Please try again later.</p>
-    `;
+    if (!response.ok) throw new Error(response.status);
+    location.href = 'thanks.html';
+  } catch {
+    status.textContent = 'Could not send. Please try again or email me directly.';
+    button.disabled = false;
   }
-}
+};
 
-// Función para actualizar contadores
-function updateCourseCounts(courses, semesters) {
-  const counts = {};
-  const totalCourses = courses.length;
-
-  courses.forEach((course) => {
-    const semesterId = course.year.toLowerCase().split(" ")[0];
-    counts[semesterId] = (counts[semesterId] || 0) + 1;
-  });
-
-  document
-    .querySelectorAll("#course-filter-select option")
-    .forEach((option) => {
-      const filterValue = option.value;
-      if (filterValue === "all") {
-        option.textContent = `All (${totalCourses})`;
-      } else if (counts[filterValue]) {
-        const semesterData = semesters.find((s) => s.id === filterValue);
-        if (semesterData) {
-          option.textContent = `${semesterData.text} (${counts[filterValue]})`;
-        }
-      }
+$('#ask').onclick = () => $('#chat').showModal();
+$('#chat form').onsubmit = async e => {
+  e.preventDefault();
+  const input = $('#chat input');
+  const button = $('#chat form button');
+  const message = input.value.trim();
+  if (!message || button.disabled) return;
+  const question = document.createElement('p');
+  question.className = 'question';
+  question.textContent = message;
+  const answer = document.createElement('p');
+  answer.textContent = 'Thinking…';
+  $('#messages').append(question, answer);
+  answer.scrollIntoView();
+  input.value = '';
+  button.disabled = true;
+  try {
+    const response = await fetch('https://portfolio-backend-t6dn.onrender.com/chat', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({message}), signal:AbortSignal.timeout(30000)
     });
-}
-
-// Configuración de filtros
-function setupCourseFilters() {
-  const filterSelect = document.getElementById("course-filter-select");
-  filterSelect.removeEventListener("change", handleFilterChange);
-  filterSelect.addEventListener("change", handleFilterChange);
-}
-
-// Función handler separada
-function handleFilterChange(event) {
-  filterCourses(event.target.value);
-}
-
-// Función que filtra
-function filterCourses(semester) {
-  const courseCards = document.querySelectorAll(".course-card");
-
-  courseCards.forEach((card) => {
-    const cardSemester = card.dataset.semester;
-    if (semester === "all" || cardSemester.includes(semester)) {
-      card.style.display = "block";
-      setTimeout(() => {
-        card.style.opacity = "1";
-        card.style.transform = "translateY(0)";
-      }, 50);
-    } else {
-      card.style.opacity = "0";
-      card.style.transform = "translateY(20px)";
-      setTimeout(() => {
-        card.style.display = "none";
-      }, 300);
-    }
-  });
-}
+    if (!response.ok) throw new Error(response.status);
+    const data = await response.json();
+    if (!data.reply) throw new Error('Missing reply');
+    answer.textContent = data.reply;
+  } catch {
+    answer.textContent = 'Nami is unavailable. Please use the contact form or email Carlos.';
+  } finally {
+    button.disabled = false;
+    if ($('#chat').open) answer.scrollIntoView({block:'nearest'});
+  }
+};

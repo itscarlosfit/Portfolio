@@ -1,45 +1,79 @@
 [
   {
-    "title": "Animal Tracking System 'BalamIA'",
-    "category": "ai",
+    "title": "BanaFit",
+    "illustration": true,
+    "category": [
+      "mobile",
+      "ai"
+    ],
+    "image": "assets/projects/banafit.svg",
+    "description": "An AI coach for workouts and nutrition on iOS and Android.",
+    "details": "I designed BanaFit so that fixed rules determine workout and nutrition plans, while Gemini explains the recommendations. I built authenticated Supabase Edge Functions, database access policies and rate limits to protect the inference workflow.",
+    "extra": "I also built a serverless image pipeline with Cloudflare Workers AI and Supabase Storage, integrated native iOS features in Swift and ran beta tests on both platforms.",
+    "tags": [
+      "React Native",
+      "TypeScript",
+      "Supabase",
+      "Gemini API",
+      "Swift",
+      "Cloudflare Workers AI"
+    ]
+  },
+  {
+    "title": "BalamIA",
+    "category": [
+      "ai"
+    ],
     "image": "assets/projects/balam-ia.jpg",
-    "alt": "Animal Tracking System",
-    "github": "https://github.com/Carlos1058/BalamIA.git",
+    "github": "https://github.com/itscarlosfit/BalamIA",
     "demo": "assets/projects/demo_balamia.mp4",
-    "description": "Tracking system for animal movements using AI and computer vision.",
-    "tags": ["Python", "OpenCV", "TKinter"],
-    "stats": []
+    "description": "Real-time animal detection and alerts for wildlife monitoring.",
+    "details": "I led the team and designed the computer vision approach. BalamIA logs animal sightings in a live video feed and sounds an alarm after repeated intrusions. The project received recognition in the high-tech category at UAA’s 49th Entrepreneurial Showcase in May 2025.",
+    "tags": [
+      "Python",
+      "OpenCV",
+      "Tkinter"
+    ]
   },
   {
-    "title": "Check in System 'Check-Me'",
-    "category": "ai",
+    "title": "Check-Me",
+    "category": [
+      "ai"
+    ],
     "image": "assets/projects/checkme.jpg",
-    "alt": "Check-Me",
-    "github": "https://github.com/Carlos1058/Check-Me",
-    "demo": "https://check-me-demo.com",
-    "description": "A web application designed to efficiently track and manage the entry and exit of individuals, providing real-time monitoring and secure record-keeping.",
-    "tags": ["100% Python", "UI/UX"],
-    "stats": []
-  },
-  {
-    "title": "Online Store 'Amaazona'",
-    "category": "web",
-    "image": "assets/projects/amaazona.jpg",
-    "alt": "Online Store Amaazona",
-    "github": "https://github.com/Miguel281298/Amaazona",
-    "live": "http://arfa-ai.com/Amaazona/",
-    "description": "An online store application, featuring user authentication, product management, and a shopping cart.",
-    "tags": ["PHP", "MySQL", "Bootstrap", "CSS", "HTML"],
-    "stats": []
+    "description": "A computer vision system that cut staff check-in time by 40%.",
+    "details": "While working at La Crepería FD REV, I built an access control system to keep track of staff arrivals and departures. Using Python and OpenCV, I streamlined attendance logging and reduced check-in time by 40%.",
+    "tags": [
+      "Python",
+      "OpenCV"
+    ]
   },
   {
     "title": "AlivIA",
-    "category": "ai",
+    "category": [
+      "ai"
+    ],
     "image": "assets/projects/alivia.png",
-    "alt": "AlivIA",
-    "github": "https://github.com/josimar3108/AlivIA",
-    "description": "An AI-powered application designed to predict the pancreatic cancer based on medical imaging data.",
-    "tags": ["Python", "XGBoost"],
-    "stats": []
+    "description": "A machine learning prototype for pancreatic cancer prediction.",
+    "details": "Our project explored how a predictive model could use medical imaging data to identify signs of pancreatic cancer. We used Python and XGBoost for the prototype.",
+    "tags": [
+      "Python",
+      "XGBoost"
+    ]
+  },
+  {
+    "title": "Amaazona",
+    "category": [
+      "web"
+    ],
+    "image": "assets/projects/amaazona.jpg",
+    "github": "https://github.com/Miguel281298/Amaazona",
+    "description": "A full-stack online shop with user accounts and product management.",
+    "details": "The storefront connects a Bootstrap interface to PHP and MySQL. Customers can sign in, browse products and manage their shopping carts, while administrators maintain the catalog.",
+    "tags": [
+      "PHP",
+      "MySQL",
+      "Bootstrap"
+    ]
   }
 ]
