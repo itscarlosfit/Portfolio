@@ -7,8 +7,6 @@
     ],
     "image": "assets/projects/banafit/inicio.webp",
     "description": "An AI fitness coach for iOS and Android. Explore eight screens from the iOS beta.",
-    "details": "I designed BanaFit so that fixed rules determine workout and nutrition plans, while Gemini explains the recommendations. I built authenticated Supabase Edge Functions, database access policies and rate limits to protect the inference workflow.",
-    "extra": "I also built a serverless image pipeline with Cloudflare Workers AI and Supabase Storage, integrated native iOS features in Swift and ran beta tests on both platforms.",
     "tags": [
       "React Native",
       "TypeScript",
@@ -59,7 +57,62 @@
         "Measurements",
         "Weight history and goal · Sample data"
       ]
-    ]
+    ],
+    "study": [
+      "How can a coach explain a plan without letting generated text change the workout or nutrition targets?",
+      "I separated the rules that calculate each plan from the Gemini explanations. Supabase Edge Functions authenticate requests, enforce rate limits and check access to user data.",
+      "I built a serverless image pipeline with Cloudflare Workers AI and Supabase Storage, integrated Swift features and tested the app on iOS and Android. The gallery shows the iOS beta."
+    ],
+    "es": {
+      "description": "Un entrenador con IA para iOS y Android. Explora ocho pantallas de la beta de iOS.",
+      "study": [
+        "¿Cómo explicar un plan sin que el texto generado cambie los objetivos de entrenamiento o nutrición?",
+        "Separé las reglas que calculan cada plan de las explicaciones de Gemini. Las funciones de Supabase autentican las solicitudes, limitan su frecuencia y controlan el acceso a los datos.",
+        "Implementé la generación de imágenes con Cloudflare Workers AI y Supabase Storage, integré funciones en Swift y probé la app en iOS y Android. La galería muestra la beta de iOS."
+      ],
+      "screens": [
+        [
+          "inicio",
+          "Inicio",
+          "Rutina del día y racha semanal"
+        ],
+        [
+          "rutina",
+          "Entrenamiento",
+          "Rutina de tirón con ejercicios, series y repeticiones"
+        ],
+        [
+          "series",
+          "Series",
+          "Peso y repeticiones de cada serie de remo"
+        ],
+        [
+          "descanso",
+          "Descanso",
+          "Temporizador de descanso entre series"
+        ],
+        [
+          "nutricion",
+          "Nutrición",
+          "Diario, macronutrientes y recetas"
+        ],
+        [
+          "nano",
+          "Nano",
+          "Chat de IA sobre entrenamiento y alimentación"
+        ],
+        [
+          "progreso",
+          "Progreso",
+          "Constancia semanal con datos de ejemplo"
+        ],
+        [
+          "medidas",
+          "Medidas",
+          "Historial de peso y meta con datos de ejemplo"
+        ]
+      ]
+    }
   },
   {
     "title": "BalamIA",
@@ -70,12 +123,24 @@
     "github": "https://github.com/itscarlosfit/BalamIA",
     "demo": "assets/projects/demo_balamia.mp4",
     "description": "Real-time animal detection and alerts for wildlife monitoring.",
-    "details": "I led the team and designed the computer vision approach. BalamIA logs animal sightings in a live video feed and sounds an alarm after repeated intrusions. The project received recognition in the high-tech category at UAA’s 49th Entrepreneurial Showcase in May 2025.",
     "tags": [
       "Python",
       "OpenCV",
       "Tkinter"
-    ]
+    ],
+    "study": [
+      "Wildlife monitoring requires a record of animal sightings and a way to spot repeated visits without watching hours of footage.",
+      "I led the team, assigned tasks and designed the computer vision approach. The Python prototype logs detections from a live feed and triggers an audible alert when animals repeatedly enter the area.",
+      "The prototype earned recognition in the high-tech category at UAA’s 49th Entrepreneurial Showcase in May 2025."
+    ],
+    "es": {
+      "description": "Detección de animales y alertas en tiempo real para monitorear la fauna.",
+      "study": [
+        "Para monitorear la fauna se necesita registrar avistamientos y detectar visitas repetidas sin revisar horas de video.",
+        "Lideré al equipo, distribuí tareas y diseñé la solución de visión por computadora. El prototipo en Python registra detecciones en vivo y activa una alerta sonora si los animales entran repetidamente.",
+        "En mayo de 2025 el prototipo recibió un reconocimiento en la categoría de alta tecnología de la XLIX Muestra de Emprendedores de la UAA."
+      ]
+    }
   },
   {
     "title": "Check-Me",
@@ -84,11 +149,23 @@
     ],
     "image": "assets/projects/checkme.jpg",
     "description": "A computer vision system that cut staff check-in time by 40%.",
-    "details": "I built an access control system to keep track of staff arrivals and departures. Using Python and OpenCV, I streamlined attendance logging and reduced check-in time by 40%.",
     "tags": [
       "Python",
       "OpenCV"
-    ]
+    ],
+    "study": [
+      "Employee arrivals and departures needed a faster way to be recorded.",
+      "I built an access control system in Python using OpenCV to streamline attendance logging at the workplace.",
+      "The system cut employee check-in time by 40%."
+    ],
+    "es": {
+      "description": "Un sistema de visión por computadora que redujo un 40 % el tiempo de registro del personal.",
+      "study": [
+        "El registro de entradas y salidas del personal tomaba demasiado tiempo.",
+        "Desarrollé un sistema de control de acceso en Python con OpenCV para agilizar el registro de asistencia en el lugar de trabajo.",
+        "El sistema redujo un 40 % el tiempo de registro de entrada del personal."
+      ]
+    }
   },
   {
     "title": "AlivIA",
@@ -97,11 +174,23 @@
     ],
     "image": "assets/projects/alivia.png",
     "description": "A machine learning prototype for pancreatic cancer prediction.",
-    "details": "Our project explored how a predictive model could use medical imaging data to identify signs of pancreatic cancer. We used Python and XGBoost for the prototype.",
     "tags": [
       "Python",
       "XGBoost"
-    ]
+    ],
+    "study": [
+      "Our team investigated whether medical imaging data could help identify signs of pancreatic cancer.",
+      "We used Python and XGBoost to explore a predictive model for this research question.",
+      "The result was a research prototype. Clinical accuracy has not been established."
+    ],
+    "es": {
+      "description": "Prototipo de aprendizaje automático para la predicción de cáncer de páncreas.",
+      "study": [
+        "Investigamos si los datos de imágenes médicas podían ayudar a identificar indicios de cáncer de páncreas.",
+        "Usamos Python y XGBoost para explorar un modelo predictivo.",
+        "El resultado fue un prototipo de investigación. No se ha establecido su precisión clínica."
+      ]
+    }
   },
   {
     "title": "Amaazona",
@@ -111,11 +200,23 @@
     "image": "assets/projects/amaazona.jpg",
     "github": "https://github.com/Miguel281298/Amaazona",
     "description": "A full-stack online shop with user accounts and product management.",
-    "details": "The storefront connects a Bootstrap interface to PHP and MySQL. Customers can sign in, browse products and manage their shopping carts, while administrators maintain the catalog.",
     "tags": [
       "PHP",
       "MySQL",
       "Bootstrap"
-    ]
+    ],
+    "study": [
+      "An online shop needs to support two different tasks, shopping for products and maintaining a catalog.",
+      "The storefront uses Bootstrap for the interface and PHP to connect user accounts, product records and shopping carts to MySQL.",
+      "Customers can sign in, browse products and manage a cart. Administrators can update the catalog."
+    ],
+    "es": {
+      "description": "Tienda en línea con cuentas de usuario y administración de productos.",
+      "study": [
+        "La tienda debía permitir tanto la compra de productos como la administración de un catálogo.",
+        "La interfaz usa Bootstrap y el backend en PHP conecta cuentas, productos y carritos de compra con MySQL.",
+        "Los clientes pueden iniciar sesión, explorar productos y gestionar su carrito. Los administradores pueden actualizar el catálogo."
+      ]
+    }
   }
 ]

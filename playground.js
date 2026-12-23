@@ -134,8 +134,8 @@ document.querySelector('#theme').addEventListener('click', refresh);
 function setPaused(value) {
   paused = value;
   enableScroll(!paused && !reduced.matches);
-  play.textContent = paused ? 'Play' : 'Pause';
-  motion.setAttribute('aria-label', play.textContent + ' animation');
+  play.textContent = window.t(paused ? 'Play' : 'Pause');
+  motion.setAttribute('aria-label', window.t(paused ? 'Play animation' : 'Pause animation'));
   motion.querySelector('path').setAttribute('d', paused ? 'M6 4l13 8-13 8Z' : 'M8 5v14M16 5v14');
   if (paused) tilt(0,0);
   refresh();

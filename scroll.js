@@ -128,7 +128,7 @@ export function setupScroll(updateHero) {
   const art = document.querySelector('.artwork');
   const signature = document.querySelector('.signature');
   const desktop = matchMedia('(min-width:761px)');
-  const phones = [...document.querySelectorAll('.devices img')];
+  const phone = document.querySelector('.handset');
   const renderers = [network, null, graph];
   let enabled = false, scheduled = false;
 
@@ -166,17 +166,14 @@ export function setupScroll(updateHero) {
     scenes.forEach((scene,i) => {
       const alpha = desktop.matches ? opacity[i] : 1;
       scene.style.opacity = alpha;
+      scene.inert = alpha < .5;
       if (!alpha || !inView(sceneBoxes[i])) return;
       const t = progress(desktop.matches ? roleBoxes[i] : sceneBoxes[i]);
       if (renderers[i]) {
         renderers[i](scene.querySelector('canvas'),t);
       } else {
-        phones.forEach((img,k) => {
-          const side = k-1;
-          const turn = (t-.5)*58;
-          img.style.transform = `translateX(${side*(72+10*sin(PI*t))}%) translateY(${side*turn*.45}%)
-            rotateY(${turn-side*16}deg) rotateZ(${side*12+turn*.24}deg) scale(${side ? .84 : 1})`;
-        });
+        const turn = (t-.5)*115;
+        phone.style.transform = `rotateX(${turn*.17}deg) rotateY(${turn}deg) rotateZ(${turn*-.24}deg)`;
       }
     });
     if (inView(end)) knot(signature,progress(end));

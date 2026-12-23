@@ -9,6 +9,8 @@
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'</script>
+  <script src="language.js" defer></script>
+  <script src="ai.js" defer></script>
   <script src="script.js" defer></script>
   <script type="module" src="playground.js"></script>
 </head>
@@ -42,10 +44,12 @@
       <nav id="nav" aria-label="Main">
         <a href="#home" aria-current="location">Home</a>
         <a href="#projects">Projects</a>
+        <a href="#ai">AI Lab</a>
         <a href="#experience">Experience</a>
         <a href="#education">Education</a>
       </nav>
       <div class="actions">
+        <button id="language" lang="es" aria-label="Cambiar a español">ES</button>
         <button id="theme" aria-label="Toggle dark mode"><svg><use href="#moon"/></svg></button>
         <a class="btn" href="#contact">Get in touch <svg><use href="#arrow"/></svg></a>
         <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
@@ -91,23 +95,78 @@
       </div>
       <div id="cards" aria-live="polite"></div>
     </section>
+    <section id="ai" class="wrap block">
+      <div class="heading">
+        <h2>AI playground<span>.</span></h2>
+        <div class="modes" role="group" aria-label="Demo">
+          <button aria-pressed="true" aria-controls="digits">Digits</button>
+          <button aria-pressed="false" aria-controls="vision">Object detection</button>
+        </div>
+      </div>
+      <div class="experiment">
+        <div id="digits">
+          <div class="pad">
+            <canvas id="drawing" width="280" height="280" aria-label="Draw a digit from zero to nine"></canvas>
+            <div><button id="sample">Try example</button><button id="clear">Clear ↺</button></div>
+          </div>
+          <div class="analysis">
+            <h3>Can the network read your handwriting?</h3>
+            <p>Draw one digit from 0 to 9. The dots show which of the 80 hidden neurons respond to your strokes.</p>
+            <div class="prediction">
+              <div class="activation"><canvas id="neurons" width="288" height="232" aria-hidden="true"></canvas><small>Hidden layer</small></div>
+              <div><small>Top predictions</small><div id="scores" role="status"></div></div>
+            </div>
+            <details>
+              <summary>How it works</summary>
+              <p>The browser centers the drawing and reduces it to 14 × 14 pixels. A neural network trained on 60,000 MNIST digits converts the pixels into ten scores. The model classified 97.53% of the 10,000 MNIST test images correctly. Your drawings may differ.</p>
+            </details>
+          </div>
+        </div>
+        <div id="vision" hidden>
+          <div class="feed">
+            <img src="assets/various/mine.jpeg" alt="Carlos Negrete">
+            <video muted playsinline hidden></video>
+            <canvas aria-hidden="true"></canvas>
+          </div>
+          <div class="analysis">
+            <h3>What can the camera see?</h3>
+            <p>Try the sample photo or point your camera at everyday objects. Images stay on your device. The first run downloads a 20 MB model.</p>
+            <div class="actions">
+              <button class="btn" id="photo">Analyze photo</button>
+              <button class="btn" id="camera">Start camera</button>
+            </div>
+            <output id="detected"></output>
+            <details>
+              <summary>How it works</summary>
+              <p>TensorFlow.js runs COCO-SSD with MobileNet V2 Lite in your browser. It draws a box around each detection and reports its score. The model recognizes 80 object categories and can miss objects or label them incorrectly.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
     <section id="experience" class="wrap block">
       <h2>Experience<span>.</span></h2>
       <div class="story">
-        <div class="artwork" aria-hidden="true">
-          <div class="scene neural">
+        <div class="artwork">
+          <div class="scene neural" aria-hidden="true">
             <canvas></canvas>
             <span>01 / 03</span><b>Machine learning</b>
           </div>
           <div class="scene studio">
-            <div class="devices">
-              <img loading="lazy" alt="" src="assets/projects/banafit/nutricion.webp">
-              <img loading="lazy" alt="" src="assets/projects/banafit/rutina.webp">
-              <img loading="lazy" alt="" src="assets/projects/banafit/nano.webp">
+            <div class="phone-orbit">
+              <div class="handset">
+                <div class="rim"></div>
+                <img loading="lazy" alt="" src="assets/projects/banafit/inicio.webp">
+              </div>
             </div>
-            <span>02 / 03</span><b>BanaFit · iOS</b>
+            <span>02 / 03</span>
+            <div class="screen-controls">
+              <button aria-label="Previous phone screen">←</button>
+              <span aria-live="polite">BanaFit · 1 / 8</span>
+              <button aria-label="Next phone screen">→</button>
+            </div>
           </div>
-          <div class="scene calculus">
+          <div class="scene calculus" aria-hidden="true">
             <canvas></canvas>
             <span>03 / 03</span><b>z = sin(x) cos(y)</b>
           </div>

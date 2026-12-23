@@ -54,10 +54,11 @@ async function loadList(name, target, render) {
   try {
     const response = await fetch(name + '.json');
     if (!response.ok) throw new Error(response.status);
-    render(await response.json());
+    const items = await response.json();
+    render(items.map(item => spanish && item.es ? {...item,...item.es} : item));
   } catch (error) {
     console.error(name, error);
-    $(target).textContent = 'Unable to load ' + name + '. Please refresh the page.';
+    $(target).textContent = t('Unable to load this section. Please refresh the page.');
   }
 }
 
@@ -70,7 +71,7 @@ const icons = {
 function skill(item) {
   const icon = icons[item];
   const image = icon ? `<img src="assets/icons/${icon}.svg" alt="">` : '';
-  return `<span class="tag">${image}${item}</span>`;
+  return `<span class="tag">${image}${t(item)}</span>`;
 }
 const tags = items => `<span class="tags">${items.map(skill).join('')}</span>`;
 for (const group of $$('[data-skills]')) {
@@ -90,7 +91,8 @@ loadList('projects', '#cards', projects => {
         </span>
         <strong>${p.title}</strong>
         <span class="description">${p.description}</span>
-        ${tags(p.tags.slice(0,3))}`;
+        ${tags(p.tags.slice(0,3))}
+        <span class="read-case">${t('View case study')} ↗</span>`;
       card.onclick = () => showProject(p);
       return card;
     }));
@@ -98,6 +100,19 @@ loadList('projects', '#cards', projects => {
   const featured = $('#featured');
   const fit = projects.find(p => p.url === featured.href);
   if (fit) {
+    const phone = $('.handset img');
+    const controls = $$('.screen-controls button');
+    let index = 0;
+    function switchScreen(delta) {
+      index = (index + fit.screens.length + delta) % fit.screens.length;
+      const [, title, description] = fit.screens[index];
+      phone.src = screenPath(fit.screens[index]);
+      phone.alt = description;
+      $('.screen-controls span').textContent = title + ' · ' + (index+1) + ' / ' + fit.screens.length;
+    }
+    controls[0].onclick = () => switchScreen(-1);
+    controls[1].onclick = () => switchScreen(1);
+    switchScreen(0);
     $('#explore-fit').onclick = () => showProject(fit);
     featured.setAttribute('aria-haspopup', 'dialog');
     featured.onclick = event => {
@@ -136,6 +151,7 @@ function showGallery(screens) {
       <div aria-live="polite"></div>
       <button aria-label="Next screenshot">→</button>
     </div>`;
+  translatePage(gallery);
   const image = gallery.querySelector('img');
   const caption = gallery.querySelector('.pager div');
   let index = 0;
@@ -173,13 +189,13 @@ function showProject(p) {
     <div class="case-copy">
       ${p.screens ? '<small>iOS preview · Pre-release</small>' : ''}
       <h3 id="projectTitle">${p.title}</h3>
-      <p>${p.details}</p>
-      ${p.extra ? '<p>' + p.extra + '</p>' : ''}
+      ${p.study.map((paragraph,i) => `<h4>${t(['Challenge','Approach','Outcome'][i])}</h4><p>${paragraph}</p>`).join('')}
       ${tags(p.tags)}
       ${p.demo ? '<video controls playsinline preload="metadata" src="' + p.demo + '"></video>' : ''}
       ${p.github ? '<a class="btn" href="' + p.github + '">View on GitHub ↗</a>' : ''}
       ${p.url ? '<a class="btn" href="' + p.url + '">Visit BanaCode ↗</a>' : ''}
     </div>`;
+  translatePage(content);
   if (p.screens) content.prepend(showGallery(p.screens));
   $('#project').showModal();
   $('#project').scrollTop = 0;
@@ -200,8 +216,8 @@ for (const dialog of $$('dialog')) {
 loadList('education', '#degrees', degrees => {
   $('#degrees').innerHTML = degrees.map(d => `
     <article>
-      <div class="degree"><svg aria-hidden="true"><use href="#cap"/></svg><div><h3>${d.title}</h3>${d.period}</div></div>
-      <div><b>${d.institution}</b><p>${d.description}</p></div>
+      <div class="degree"><svg aria-hidden="true"><use href="#cap"/></svg><div><h3>${t(d.title)}</h3>${t(d.period)}</div></div>
+      <div><b>${d.institution}</b><p>${t(d.description)}</p></div>
     </article>`).join('');
 });
 
@@ -210,8 +226,8 @@ loadList('certifications', '#credentials', credentials => {
     const training = c.date === 'progress';
     const linkText = c.url.includes('/certificate/') ? 'View certificate' : 'Course page';
     return `<article>
-      <div><h3>${c.title}</h3>${c.platform} · ${training ? 'In progress' : c.date}
-        <p><a href="${c.url}">${linkText} ↗</a></p>
+      <div><h3>${c.title}</h3>${c.platform} · ${t(training ? 'In progress' : c.date)}
+        <p><a href="${c.url}">${t(linkText)} ↗</a></p>
       </div>
       <div><img loading="lazy" src="${c.badge}" alt="">${tags(c.skills)}</div>
     </article>`;
@@ -220,11 +236,11 @@ loadList('certifications', '#credentials', credentials => {
 
 loadList('courses', '#subjects', courses => {
   const select = $('#semester');
-  for (const year of new Set(courses.map(c => c.year))) select.add(new Option(year, year));
+  for (const year of new Set(courses.map(c => c.year))) select.add(new Option(t(year), year));
   function render() {
     $('#subjects').innerHTML = courses.filter(c => !select.value || c.year === select.value)
-      .map(c => `<article><div><h3>${c.name}</h3>${c.year}</div>
-        <div>${c.description}${tags(c.skills)}</div></article>`).join('');
+      .map(c => `<article><div><h3>${t(c.name)}</h3>${t(c.year)}</div>
+        <div>${t(c.description)}${tags(c.skills)}</div></article>`).join('');
   }
   select.onchange = render;
   render();
@@ -236,7 +252,7 @@ $('#contactForm').onsubmit = async e => {
   const button = form.querySelector('button');
   const status = form.querySelector('output');
   button.disabled = true;
-  status.textContent = 'Sending…';
+  status.textContent = t('Sending…');
   try {
     const response = await fetch(form.action, {
       method:'POST', body:new FormData(form), headers:{Accept:'application/json'}
@@ -244,7 +260,7 @@ $('#contactForm').onsubmit = async e => {
     if (!response.ok) throw new Error(response.status);
     location.href = 'thanks.html';
   } catch {
-    status.textContent = 'Could not send. Please try again or email me directly.';
+    status.textContent = t('Could not send. Please try again or email me directly.');
     button.disabled = false;
   }
 };
@@ -260,7 +276,7 @@ $('#chat form').onsubmit = async e => {
   question.className = 'question';
   question.textContent = message;
   const answer = document.createElement('p');
-  answer.textContent = 'Thinking…';
+  answer.textContent = t('Thinking…');
   $('#messages').append(question, answer);
   answer.scrollIntoView();
   input.value = '';
@@ -275,7 +291,7 @@ $('#chat form').onsubmit = async e => {
     if (!data.reply) throw new Error('Missing reply');
     answer.textContent = data.reply;
   } catch {
-    answer.textContent = 'Nami is unavailable. Please use the contact form or email Carlos.';
+    answer.textContent = t('Nami is unavailable. Please use the contact form or email Carlos.');
   } finally {
     button.disabled = false;
     if ($('#chat').open) answer.scrollIntoView({block:'nearest'});
