@@ -195,6 +195,19 @@ function showProject(p) {
       ${p.github ? '<a class="btn" href="' + p.github + '">View on GitHub ↗</a>' : ''}
       ${p.url ? '<a class="btn" href="' + p.url + '">Visit BanaCode ↗</a>' : ''}
     </div>`;
+  if (p.interactive === 'maze') {
+    const demo = document.createElement('button');
+    demo.className = 'btn primary launch-maze';
+    demo.textContent = t('Train agent');
+    demo.onclick = () => {
+      $('#project').close();
+      const tab = $('[aria-controls="maze"]');
+      tab.click();
+      tab.focus({preventScroll:true});
+      $('#ai').scrollIntoView();
+    };
+    content.querySelector('.case-copy').append(demo);
+  }
   translatePage(content);
   if (p.screens) content.prepend(showGallery(p.screens));
   $('#project').showModal();
@@ -216,7 +229,7 @@ for (const dialog of $$('dialog')) {
 loadList('education', '#degrees', degrees => {
   $('#degrees').innerHTML = degrees.map(d => `
     <article>
-      <div class="degree"><svg aria-hidden="true"><use href="#cap"/></svg><div><h3>${t(d.title)}</h3>${t(d.period)}</div></div>
+      <div class="degree"><svg aria-hidden="true"><use href="#cap"/></svg><div><h3>${t(d.title)}</h3><span class="period">${t(d.period)}</span></div></div>
       <div><b>${d.institution}</b><p>${t(d.description)}</p></div>
     </article>`).join('');
 });
@@ -236,11 +249,26 @@ loadList('certifications', '#credentials', credentials => {
 
 loadList('courses', '#subjects', courses => {
   const select = $('#semester');
-  for (const year of new Set(courses.map(c => c.year))) select.add(new Option(t(year), year));
+  const years = [...new Set(courses.map(course => course.year))].reverse();
+  for (const year of years) select.add(new Option(t(year),year));
+  select.value = years[0];
+  function courseLink(c) {
+    const repo = c.repo || c.related;
+    if (!repo) return '';
+    const label = t(c.related ? 'Related code' : 'Course project');
+    return `<a class="repo-link" href="https://github.com/itscarlosfit/${repo}">
+      <svg aria-hidden="true"><use href="#github"/></svg>${label} ↗</a>`;
+  }
   function render() {
-    $('#subjects').innerHTML = courses.filter(c => !select.value || c.year === select.value)
-      .map(c => `<article><div><h3>${t(c.name)}</h3>${t(c.year)}</div>
-        <div>${t(c.description)}${tags(c.skills)}</div></article>`).join('');
+    const displayed = select.value ? [select.value] : years;
+    $('#subjects').innerHTML = displayed.map(year =>
+      `<div class="semester-group">
+        ${select.value ? '' : '<h4>' + t(year) + '</h4>'}
+        ${courses.filter(c => c.year === year).map(c =>
+          `<article><h3>${t(c.name)}</h3>
+            <div>${t(c.description)}${c.skills ? tags(c.skills) : ''}${courseLink(c)}</div>
+          </article>`).join('')}
+      </div>`).join('');
   }
   select.onchange = render;
   render();

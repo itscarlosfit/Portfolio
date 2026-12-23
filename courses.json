@@ -2,120 +2,479 @@
   {
     "name": "Computer Languages I",
     "year": "1st Semester",
-    "skills": ["Python"],
+    "skills": [
+      "Python"
+    ],
     "category": "programming",
     "description": "Introduction to programming fundamentals using Python"
   },
   {
     "name": "Computational Structures Fundamentals",
     "year": "1st Semester",
-    "skills": ["Algorithms", "Logic"],
+    "skills": [
+      "Algorithms",
+      "Logic"
+    ],
     "category": "fundamentals",
     "description": "Basic computational thinking and problem-solving"
   },
   {
+    "year": "1st Semester",
+    "name": "Differential Calculus",
+    "description": "Limits, derivatives and rates of change.",
+    "es": {
+      "name": "Cálculo diferencial",
+      "description": "Límites, derivadas y razones de cambio."
+    }
+  },
+  {
+    "year": "1st Semester",
+    "name": "Higher Algebra",
+    "description": "Equations, polynomials and algebraic structures.",
+    "es": {
+      "name": "Álgebra superior",
+      "description": "Ecuaciones, polinomios y estructuras algebraicas."
+    }
+  },
+  {
     "name": "Computer Languages II",
     "year": "2nd Semester",
-    "skills": ["C++"],
+    "skills": [
+      "C++"
+    ],
     "category": "programming",
     "description": "Object-oriented programming with C++"
   },
   {
     "name": "Computational Structures",
     "year": "2nd Semester",
-    "skills": ["Data Structures", "C++"],
+    "skills": [
+      "Data Structures",
+      "C++"
+    ],
     "category": "fundamentals",
     "description": "Implementation of fundamental data structures"
   },
   {
+    "year": "2nd Semester",
+    "name": "Digital Logic",
+    "description": "Boolean expressions and digital circuits.",
+    "es": {
+      "name": "Lógica digital",
+      "description": "Expresiones booleanas y circuitos digitales."
+    }
+  },
+  {
+    "year": "2nd Semester",
+    "name": "Integral Calculus",
+    "description": "Integration techniques and accumulated change.",
+    "es": {
+      "name": "Cálculo integral",
+      "description": "Técnicas de integración y cambio acumulado."
+    }
+  },
+  {
     "name": "Computer Languages III",
     "year": "3rd Semester",
-    "skills": ["Java", "Web Development"],
+    "skills": [
+      "Java",
+      "Web Development"
+    ],
     "category": "programming",
     "description": "Web application development using Java"
   },
   {
     "name": "Advanced Computational Structures",
     "year": "3rd Semester",
-    "skills": ["Advanced Algorithms", "Java"],
+    "skills": [
+      "Advanced Algorithms",
+      "Java"
+    ],
     "category": "fundamentals",
     "description": "Analysis and design of complex algorithms"
   },
   {
     "name": "Artificial Intelligence",
     "year": "3rd Semester",
-    "skills": ["AI Concepts", "Machine Learning", "Web Scraping"],
+    "skills": [
+      "AI Concepts",
+      "Machine Learning",
+      "Web Scraping"
+    ],
     "category": "ai",
     "description": "Introduction to artificial intelligence principles"
   },
   {
+    "year": "3rd Semester",
+    "name": "Linear Algebra",
+    "description": "Vectors, matrices and linear transformations.",
+    "es": {
+      "name": "Álgebra lineal",
+      "description": "Vectores, matrices y transformaciones lineales."
+    }
+  },
+  {
+    "year": "3rd Semester",
+    "name": "Descriptive Statistics & Probability",
+    "description": "Distributions, variability and conditional probability.",
+    "es": {
+      "name": "Estadística descriptiva y probabilidad",
+      "description": "Distribuciones, variabilidad y probabilidad condicional."
+    }
+  },
+  {
     "name": "Computer Languages IV",
     "year": "4th Semester",
-    "skills": ["Java"],
+    "skills": [
+      "Java"
+    ],
     "category": "programming",
     "description": "Advanced Java programming concepts"
   },
   {
     "name": "Scientific Programming",
     "year": "4th Semester",
-    "skills": ["Python", "Scientific Computing", "C++"],
+    "skills": [
+      "Python",
+      "Scientific Computing",
+      "C++"
+    ],
     "category": "programming",
     "description": "Numerical methods and scientific applications"
   },
   {
     "name": "Intelligent Development Techniques",
     "year": "4th Semester",
-    "skills": ["Agile Methodologies"],
+    "skills": [
+      "Agile Methodologies"
+    ],
     "category": "development",
     "description": "Smart approaches to software development processes"
   },
   {
+    "year": "4th Semester",
+    "name": "Computer Organization",
+    "description": "How processors, memory and instructions interact.",
+    "es": {
+      "name": "Organización computacional",
+      "description": "Interacción entre procesadores, memoria e instrucciones."
+    }
+  },
+  {
+    "year": "4th Semester",
+    "name": "Analysis & Design",
+    "description": "From requirements to software design.",
+    "es": {
+      "name": "Análisis y diseño",
+      "description": "De los requisitos al diseño de software."
+    }
+  },
+  {
     "name": "Intelligent Optimization",
     "year": "5th Semester",
-    "skills": ["C++", "Optimization Algorithms"],
+    "skills": [
+      "C++",
+      "Optimization Algorithms"
+    ],
     "category": "optimization",
     "description": "Advanced algorithmic optimization techniques"
   },
   {
     "name": "Automata Theory I",
     "year": "5th Semester",
-    "skills": ["Automata Theory"],
+    "skills": [
+      "Automata Theory"
+    ],
     "category": "theory",
     "description": "Formal languages and finite automata"
   },
   {
     "name": "Intelligent Languages",
     "year": "5th Semester",
-    "skills": ["Python", "Machine Learning"],
+    "skills": [
+      "Python",
+      "Machine Learning"
+    ],
     "category": "ai",
     "description": "Programming languages for AI applications"
   },
   {
     "name": "Databases",
     "year": "5th Semester",
-    "skills": ["SQL", "Database Design"],
+    "skills": [
+      "SQL",
+      "Database Design"
+    ],
     "category": "databases",
     "description": "Relational database systems and design"
   },
   {
+    "year": "5th Semester",
+    "name": "Differential Equations",
+    "description": "Modeling systems that change over time.",
+    "es": {
+      "name": "Ecuaciones diferenciales",
+      "description": "Modelado de sistemas que cambian en el tiempo."
+    }
+  },
+  {
+    "year": "5th Semester",
+    "name": "Intelligent Hybrid Development Architecture",
+    "description": "Software architecture for hybrid applications.",
+    "es": {
+      "name": "Arquitectura inteligente de desarrollo híbrido",
+      "description": "Arquitectura de software para aplicaciones híbridas."
+    }
+  },
+  {
     "name": "Computational Complexity Theory",
     "year": "6th Semester",
-    "skills": ["Algorithm Analysis"],
+    "skills": [
+      "Algorithm Analysis"
+    ],
     "category": "theory",
     "description": "Study of problem difficulty and classification"
   },
   {
     "name": "Intelligent Learning",
     "year": "6th Semester",
-    "skills": ["Machine Learning", "Python"],
+    "skills": [
+      "Machine Learning",
+      "Python"
+    ],
     "category": "ai",
     "description": "Machine learning algorithms and applications"
   },
   {
     "name": "Operating Systems Introduction",
     "year": "6th Semester",
-    "skills": ["Linux", "Kernel Basics"],
+    "skills": [
+      "Linux",
+      "Kernel Basics"
+    ],
     "category": "systems",
     "description": "Fundamentals of operating system design"
+  },
+  {
+    "year": "6th Semester",
+    "name": "Operations Research",
+    "description": "Optimization models for constrained decisions.",
+    "es": {
+      "name": "Investigación de operaciones",
+      "description": "Modelos de optimización para decisiones con restricciones."
+    }
+  },
+  {
+    "year": "6th Semester",
+    "name": "Entrepreneurship",
+    "description": "Evaluating product ideas and business models.",
+    "es": {
+      "name": "Desarrollo de emprendedores",
+      "description": "Evaluación de ideas de producto y modelos de negocio."
+    }
+  },
+  {
+    "year": "6th Semester",
+    "name": "Professional Ethics",
+    "description": "Professional responsibility in technology.",
+    "es": {
+      "name": "Ética profesional",
+      "description": "Responsabilidad profesional en tecnología."
+    }
+  },
+  {
+    "year": "7th Semester",
+    "name": "Automata Theory II",
+    "description": "Formal computation and Turing machines.",
+    "es": {
+      "name": "Autómatas II",
+      "description": "Computación formal y máquinas de Turing."
+    },
+    "related": "Automaton-project"
+  },
+  {
+    "year": "7th Semester",
+    "name": "Image Processing",
+    "description": "Image transformations, filtering and feature extraction.",
+    "es": {
+      "name": "Procesamiento de imágenes",
+      "description": "Transformaciones, filtrado y extracción de características."
+    },
+    "related": "GestusControl"
+  },
+  {
+    "year": "7th Semester",
+    "name": "Metaheuristics I",
+    "description": "Search strategies for complex optimization problems.",
+    "es": {
+      "name": "Metaheurísticas I",
+      "description": "Estrategias de búsqueda para problemas de optimización."
+    }
+  },
+  {
+    "year": "7th Semester",
+    "name": "Digital Media Development",
+    "description": "Interactive media and multimedia applications.",
+    "es": {
+      "name": "Desarrollo de medios digitales",
+      "description": "Medios interactivos y aplicaciones multimedia."
+    }
+  },
+  {
+    "year": "7th Semester",
+    "name": "Intelligent Software Evolution",
+    "description": "Maintenance and adaptation of intelligent systems.",
+    "es": {
+      "name": "Evolución de software inteligente",
+      "description": "Mantenimiento y adaptación de sistemas inteligentes."
+    }
+  },
+  {
+    "year": "7th Semester",
+    "name": "Assembly Language",
+    "description": "Registers, instructions and memory operations.",
+    "es": {
+      "name": "Lenguaje ensamblador",
+      "description": "Registros, instrucciones y operaciones de memoria."
+    }
+  },
+  {
+    "year": "7th Semester",
+    "name": "Networks I",
+    "description": "Network protocols, addressing and connectivity.",
+    "es": {
+      "name": "Redes I",
+      "description": "Protocolos de red, direccionamiento y conectividad."
+    }
+  },
+  {
+    "year": "8th Semester",
+    "name": "Probabilistic Expert Systems",
+    "description": "Knowledge representation, inference and decision support.",
+    "es": {
+      "name": "Sistemas expertos probabilísticos",
+      "description": "Representación del conocimiento, inferencia y apoyo a decisiones."
+    },
+    "repo": "SE_RequisitosDeTitulacion"
+  },
+  {
+    "year": "8th Semester",
+    "name": "Metaheuristics II",
+    "description": "Population-based search and optimization strategies.",
+    "es": {
+      "name": "Metaheurísticas II",
+      "description": "Búsqueda basada en poblaciones y estrategias de optimización."
+    }
+  },
+  {
+    "year": "8th Semester",
+    "name": "Computer Graphics",
+    "description": "Geometric transformations and rendering.",
+    "es": {
+      "name": "Graficación",
+      "description": "Transformaciones geométricas y renderizado."
+    }
+  },
+  {
+    "year": "8th Semester",
+    "name": "Networks II",
+    "description": "Infrastructure, routing and network services.",
+    "es": {
+      "name": "Redes II",
+      "description": "Infraestructura, enrutamiento y servicios de red."
+    },
+    "related": "Redes"
+  },
+  {
+    "year": "8th Semester",
+    "name": "Software & Project Management",
+    "description": "Planning, coordination and project delivery.",
+    "es": {
+      "name": "Administración de software y proyectos",
+      "description": "Planificación, coordinación y entrega de proyectos."
+    }
+  },
+  {
+    "year": "8th Semester",
+    "name": "Computer Law",
+    "description": "Legal responsibilities in software and data use.",
+    "es": {
+      "name": "Derecho informático",
+      "description": "Responsabilidades legales en el uso de software y datos."
+    }
+  },
+  {
+    "year": "9th Semester",
+    "name": "Algorithm Parallelization",
+    "description": "Dividing computation across workers and comparing execution strategies.",
+    "es": {
+      "name": "Paralelización de algoritmos",
+      "description": "Distribución del cómputo entre procesos y comparación de estrategias de ejecución."
+    },
+    "repo": "ABC-Security-Camera-Optimizer"
+  },
+  {
+    "year": "9th Semester",
+    "name": "Interactive Systems Theory",
+    "description": "Interaction design, usability and immersive environments.",
+    "es": {
+      "name": "Teoría de sistemas interactivos",
+      "description": "Diseño de interacción, usabilidad y entornos inmersivos."
+    },
+    "repo": "DeskVR"
+  },
+  {
+    "year": "9th Semester",
+    "name": "Data Mining",
+    "description": "Finding patterns and relationships in datasets.",
+    "es": {
+      "name": "Minería de datos",
+      "description": "Identificación de patrones y relaciones en conjuntos de datos."
+    }
+  },
+  {
+    "year": "9th Semester",
+    "name": "Web Services",
+    "description": "APIs and communication between applications.",
+    "es": {
+      "name": "Servicios web",
+      "description": "APIs y comunicación entre aplicaciones."
+    }
+  },
+  {
+    "year": "9th Semester",
+    "name": "Systems Security & Integrity",
+    "description": "Access control, integrity and information protection.",
+    "es": {
+      "name": "Seguridad e integridad de sistemas",
+      "description": "Control de acceso, integridad y protección de la información."
+    }
+  },
+  {
+    "year": "9th Semester",
+    "name": "Research Seminar I",
+    "description": "Research questions, literature review and methodology.",
+    "es": {
+      "name": "Seminario de investigación I",
+      "description": "Preguntas de investigación, revisión bibliográfica y metodología."
+    }
+  },
+  {
+    "year": "10th Semester",
+    "name": "Research Seminar II",
+    "description": "Analysis and presentation of research findings.",
+    "es": {
+      "name": "Seminario de investigación II",
+      "description": "Análisis y presentación de resultados de investigación."
+    }
+  },
+  {
+    "year": "10th Semester",
+    "name": "Professional Electives I & II",
+    "description": "Two specialized courses in the final semester of the curriculum.",
+    "es": {
+      "name": "Optativas profesionalizantes I y II",
+      "description": "Dos materias de especialización en el último semestre del plan de estudios."
+    }
   }
 ]

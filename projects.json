@@ -218,5 +218,33 @@
         "Los clientes pueden iniciar sesión, explorar productos y gestionar su carrito. Los administradores pueden actualizar el catálogo."
       ]
     }
+  },
+  {
+    "title": "RL-Labyrinth",
+    "category": [
+      "ai"
+    ],
+    "image": "assets/projects/maze.svg",
+    "description": "Train a Q-learning agent to find its way through a maze.",
+    "github": "https://github.com/itscarlosfit/RL-Labyrinth",
+    "tags": [
+      "Python",
+      "NumPy",
+      "Matplotlib"
+    ],
+    "interactive": "maze",
+    "study": [
+      "How can an agent learn to navigate a maze without being given a route?",
+      "The Python project uses Q-learning. Each move earns a reward or penalty, and the agent updates its estimate of the value of that action in that cell.",
+      "The simulator visualizes the learned route. This browser adaptation lets you edit walls and compare the number of steps across training runs."
+    ],
+    "es": {
+      "description": "Entrena a un agente para resolver un laberinto con Q-learning.",
+      "study": [
+        "¿Cómo puede aprender un agente a resolver un laberinto sin recibir la ruta?",
+        "El proyecto en Python usa Q-learning. Cada movimiento recibe una recompensa o penalización y el agente actualiza el valor estimado de esa acción en cada casilla.",
+        "El simulador muestra la ruta aprendida. En esta adaptación web puedes editar los muros y comparar la cantidad de pasos entre entrenamientos."
+      ]
+    }
   }
 ]

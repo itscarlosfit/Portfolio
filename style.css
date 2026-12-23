@@ -393,3 +393,68 @@ html[lang=es] .role {font-size:clamp(22px,2.45vw,34px)}
   html[lang=es] .intro .btn {padding:12px}
   html[lang=es] .screen-controls span {font-size:13px}
 }
+
+/* University work */
+#degrees article:first-child .period {color:var(--accent);font-weight:700}
+#academic {margin:26px 0 42px}
+.repositories {display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:18px}
+.repositories a {min-width:0}
+.repositories strong {display:flex;align-items:center;justify-content:space-between;font-size:19px;letter-spacing:-.035em;margin:13px 0 6px}
+.repositories p {font-size:15px;color:var(--body)}
+.repositories small {display:block;margin-top:9px;font-weight:700;color:var(--accent)}
+.poster {height:150px;border-radius:16px;overflow:hidden;display:grid;place-items:center}
+.poster svg {height:100%;width:100%;max-width:300px;transition:transform .35s ease-out}
+.repositories a:hover .poster svg {transform:scale(1.09)}
+.vr {background:#d9d1ff}
+.coverage {background-color:#11214d;background-image:radial-gradient(#5171a6 1px,transparent 1px);background-size:15px 15px}
+.rules {background:#ffdc75}
+.course-tools,.repo-link {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.course-tools {font-size:14px;font-weight:650;padding-bottom:14px}
+.course-tools select {margin:0;padding:10px}
+.course-tools a {margin-left:auto;color:var(--accent)}
+.repo-link {margin-top:10px;font-size:14px;gap:6px;width:fit-content}
+.repo-link svg {width:17px}
+.semester-group h4 {margin:20px 0 0;color:var(--accent)}
+#subjects {margin-bottom:20px}
+#subjects h3 {margin:0}
+@media(max-width:810px) {
+  .repositories {grid-template-columns:1fr;gap:23px}
+  .repositories a {display:grid;grid-template-columns:32% 1fr;column-gap:14px}
+  .repositories strong {margin:0;font-size:17px}
+  .repositories p {font-size:14px;margin-top:4px}
+  .repositories small {font-size:12px;margin-top:6px}
+  .poster {grid-row:1 / span 3;height:auto;min-height:105px;border-radius:12px}
+  .course-tools a {margin-left:0}
+}
+
+/* Reinforcement learning demo */
+#board {margin:auto;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:min(100%,350px)}
+#board button {aspect-ratio:1;border-radius:14%;background:#2b3d6d;color:white;line-height:1}
+#board .explored {background:#405ba3}
+#board .path {background:#5ce6bc}
+#board [aria-pressed=true] {background:#0a1023;box-shadow:inset 0 0 0 1px #42517a}
+#board button:is(:hover,:focus-visible):enabled {box-shadow:inset 0 0 0 2px white}
+#board button:disabled {cursor:default;font-size:clamp(14px,2vw,22px)}
+#board button:first-child {background:#2960f8}
+#board button:last-child {background:#fcdc5a;color:#13254a}
+.key {display:flex;justify-content:center;gap:15px;font-size:13px;margin-top:15px}
+.key span:before {content:'';display:inline-block;width:10px;height:10px;background:#2960f8;border-radius:3px;margin-right:6px}
+.key span:nth-child(2):before {background:#fcdc5a}
+.key span:last-child:before {background:#0a1023;outline:1px solid #677697}
+.maze-data {display:flex;gap:16%;margin-block:18px}
+.maze-data strong {display:block;font-size:24px;font-variant-numeric:tabular-nums}
+#maze .actions {flex-wrap:wrap;gap:14px}
+#train {background:white;color:#0b1842}
+#train:disabled {opacity:.6;cursor:wait}
+#shuffle,#maze a {color:#93e9ff;font-weight:650}
+#maze a {display:inline-block;margin-top:12px}
+#feedback {display:block;color:#83fad7;font-size:14px;margin-top:12px}
+.launch-maze {margin:16px 0 0 8px}
+@media(max-width:960px) {
+  #ai .heading {align-items:start;flex-direction:column;gap:16px}
+}
+@media(max-width:520px) {
+  .modes {max-width:100%;gap:2px;padding:4px}
+  .modes button {font-size:12px;padding:9px 8px;line-height:1.3}
+  .launch-maze {margin-left:0}
+}

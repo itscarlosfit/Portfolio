@@ -35,3 +35,15 @@ el chat Nami usan servicios externos independientes.
 Los archivos de licencia y las fuentes se encuentran en `assets/vendor`,
 `assets/fonts`, `assets/vision` y `assets/icons`. Los iconos de tecnologías
 provienen de [Devicon 2.17.0](https://github.com/devicons/devicon/tree/v2.17.0).
+
+## Materias y repositorios
+
+El selector de materias toma sus datos de `courses.json`. La selección se basa
+en el [plan 2017 de la UAA](https://www.uaa.mx/portal/wp-content/uploads/2017/08/ing_computacion_inteligente.pdf).
+El campo `repo` indica una materia que aparece en el README del proyecto.
+El campo `related` enlaza a código sobre el mismo tema sin atribuirlo a esa clase.
+
+La demo del laberinto en `maze.js` adapta [RL-Labyrinth](https://github.com/itscarlosfit/RL-Labyrinth)
+a una cuadrícula editable de 8 × 8 en JavaScript. Conserva los valores de
+aprendizaje, descuento, exploración y recompensas del original. Limita cada
+episodio a 256 pasos y verifica que la meta sea accesible antes de entrenar.

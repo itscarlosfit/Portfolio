@@ -11,6 +11,7 @@
   <script>if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'</script>
   <script src="language.js" defer></script>
   <script src="ai.js" defer></script>
+  <script src="maze.js" defer></script>
   <script src="script.js" defer></script>
   <script type="module" src="playground.js"></script>
 </head>
@@ -101,6 +102,7 @@
         <div class="modes" role="group" aria-label="Demo">
           <button aria-pressed="true" aria-controls="digits">Digits</button>
           <button aria-pressed="false" aria-controls="vision">Object detection</button>
+          <button aria-pressed="false" aria-controls="maze">Maze</button>
         </div>
       </div>
       <div class="experiment">
@@ -119,6 +121,30 @@
             <details>
               <summary>How it works</summary>
               <p>The browser centers the drawing and reduces it to 14 × 14 pixels. A neural network trained on 60,000 MNIST digits converts the pixels into ten scores. The model classified 97.53% of the 10,000 MNIST test images correctly. Your drawings may differ.</p>
+            </details>
+          </div>
+        </div>
+        <div id="maze" hidden>
+          <div>
+            <div id="board" role="group" aria-label="Editable maze"></div>
+            <div class="key"><span>Start</span><span>Goal</span><span>Wall</span></div>
+          </div>
+          <div class="analysis">
+            <h3>Teach an agent to solve a maze</h3>
+            <p>Tap a square to add or remove a wall, then train the agent. The green line shows the route it learns.</p>
+            <div class="maze-data">
+              <div><small>Episodes</small><strong id="runs">0 / 500</strong></div>
+              <div><small>Route length</small><strong id="steps">—</strong></div>
+            </div>
+            <div class="actions">
+              <button class="btn" id="train">Train agent</button>
+              <button id="shuffle">New maze ↻</button>
+            </div>
+            <output id="feedback"></output>
+            <details>
+              <summary>How it works</summary>
+              <p>Each step costs 1 point. A collision costs 10 and reaching the goal earns 100. Q-learning updates the value of each move, balancing exploration with the best moves found so far.</p>
+              <a href="https://github.com/itscarlosfit/RL-Labyrinth">Original Python project ↗</a>
             </details>
           </div>
         </div>
@@ -214,6 +240,63 @@
     <section id="education" class="wrap block">
       <h2>Education<span>.</span></h2>
       <div id="degrees"></div>
+      <div id="academic">
+        <h3>University projects on GitHub</h3>
+        <div class="repositories">
+          <a href="https://github.com/itscarlosfit/DeskVR">
+            <div class="poster vr">
+              <svg viewBox="0 0 200 110" aria-hidden="true">
+                <g transform="rotate(-8 100 55)">
+                  <rect x="40" y="27" width="120" height="61" rx="22" fill="#b3a3fc" stroke="#201948"/>
+                  <rect x="40" y="20" width="120" height="61" rx="22" fill="#f2efff" stroke="#201948"/>
+                  <path fill="#231958" d="M50 39q0-10 12-10h76q12 0 12 10v19q0 13-12 13h-17q-7 0-13-8-8-9-16 0-6 8-13 8H62q-12 0-12-13z"/>
+                  <g stroke="#98edff" stroke-width="3"><circle cx="72" cy="49" r="10"/><circle cx="128" cy="49" r="10"/></g>
+                </g>
+                <path stroke="#5b41cb" d="M23 44v20m-6-15v10m160-23v20m6-15v10"/>
+              </svg>
+            </div>
+            <strong>DeskVR <svg><use href="#arrow"/></svg></strong>
+            <p>Practice using a computer in a virtual classroom built for Meta Quest.</p>
+            <small>Unity · C# · OpenXR</small>
+          </a>
+          <a href="https://github.com/itscarlosfit/ABC-Security-Camera-Optimizer">
+            <div class="poster coverage">
+              <svg viewBox="0 0 200 110" aria-hidden="true">
+                <path fill="#5c92ff" opacity=".65" d="M32 24h102a102 102 0 0 1-21 62Z"/>
+                <path fill="#58fedd" opacity=".63" d="M168 86H74a94 94 0 0 1 21-60Z"/>
+                <path stroke="#f2fafa" d="M64 87H31V23H169V87H94M82 23v26H70M122 86V65H135"/>
+                <circle cx="32" cy="24" r="6" fill="#b9fff5" stroke="#1e2b56"/>
+                <circle cx="168" cy="86" r="6" fill="#b9fff5" stroke="#1e2b56"/>
+              </svg>
+            </div>
+            <strong>ABC Camera Optimizer <svg><use href="#arrow"/></svg></strong>
+            <p>Compare sequential and parallel search for better camera coverage on a floor plan.</p>
+            <small>Python · NumPy · TypeScript</small>
+          </a>
+          <a href="https://github.com/itscarlosfit/SE_RequisitosDeTitulacion">
+            <div class="poster rules">
+              <svg viewBox="0 0 200 110" aria-hidden="true">
+                <path stroke="#563201" d="M48 55h16m34 0h17V25h24m-24 30v30h24"/>
+                <g fill="#fff9e6" stroke="#563201"><rect x="19" y="44" width="29" height="22" rx="6"/><path d="m81 38 17 17-17 17-17-17z"/><rect x="139" y="75" width="39" height="20" rx="6"/></g>
+                <circle cx="154" cy="25" r="15" fill="#163d31" stroke="none"/>
+                <path d="m147 25 5 5 9-10" stroke="#91ffbf" stroke-width="3"/>
+              </svg>
+            </div>
+            <strong><span>UAA · Expert system</span> <svg><use href="#arrow"/></svg></strong>
+            <p>Check graduation requirements and explain which rules a student still needs to meet.</p>
+            <small>Python · React</small>
+          </a>
+        </div>
+      </div>
+      <details id="courses" open>
+        <summary>University coursework</summary>
+        <div class="course-tools">
+          <label for="semester">Semester</label>
+          <select id="semester"><option value="">All semesters</option></select>
+          <a href="https://www.uaa.mx/portal/wp-content/uploads/2017/08/ing_computacion_inteligente.pdf">UAA curriculum · 2017 ↗</a>
+        </div>
+        <div id="subjects" aria-live="polite"></div>
+      </details>
       <details open><summary>Technical skills &amp; languages</summary>
         <div class="skill-grid">
           <article><h3>Programming</h3><div class="tags" data-skills="Python,TypeScript,JavaScript,C++,SQL,Swift"></div></article>
@@ -224,10 +307,6 @@
         <div class="languages"><svg><use href="#globe"/></svg>Spanish (native) · English (working proficiency)</div>
       </details>
       <details id="certifications"><summary>Certifications &amp; training</summary><div id="credentials"></div></details>
-      <details id="courses"><summary>University coursework</summary>
-        <select aria-label="Filter by semester" id="semester"><option value="">All semesters</option></select>
-        <div id="subjects"></div>
-      </details>
     </section>
     <section id="contact" class="wrap block">
       <div>
