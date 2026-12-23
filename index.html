@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="style.css">
   <script>if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'</script>
   <script src="script.js" defer></script>
+  <script type="module" src="playground.js"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -47,7 +48,7 @@
         <div class="status">Open to work</div>
         <h1>Carlos Negrete<span>.</span></h1>
         <p class="role">Software Engineer · AI &amp; ML</p>
-        <p class="summary">I automate finance workflows with Python at <b>DYCSI</b>. I also founded <b>BanaCode</b>, where I’m building <b>BanaFit</b>, an AI fitness coach for iOS and Android.</p>
+        <p class="summary">I automate finance workflows with Python at <b>DYCSI</b>. I also founded <a href="https://www.banacode.com/">BanaCode</a>, where I’m building <a id="featured" href="https://www.banacode.com/banafit">BanaFit</a>, an AI fitness coach for iOS and Android.</p>
         <div class="actions">
           <a class="btn primary" href="Carlos-Negrete-Resume.pdf" download>Download CV <svg><use href="#down"/></svg></a>
           <a class="social" href="https://github.com/itscarlosfit" aria-label="GitHub"><svg><use href="#github"/></svg></a>
@@ -55,12 +56,17 @@
         </div>
       </div>
       <div class="portrait">
+        <canvas class="waves" aria-hidden="true"></canvas>
         <svg class="terrain" viewBox="0 0 680 500" aria-hidden="true"></svg>
         <figure>
           <img src="assets/various/mine.jpeg" alt="Carlos Negrete in the mountains" width="864" height="1184" fetchpriority="high">
           <figcaption><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Aguascalientes, MX</figcaption>
         </figure>
         <svg class="spark" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 1v78M1 40h78M12 12l56 56M12 68l56-56"/></svg>
+        <div class="scene-tools" hidden>
+          <button id="launch" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>3D playground</button>
+          <button id="motion" aria-label="Pause animation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+        </div>
       </div>
     </section>
     <section id="projects" class="wrap block">
@@ -138,6 +144,26 @@
     </section>
   </main>
   <footer class="wrap">© Carlos Negrete <a href="#home">Back to top ↑</a></footer>
+  <dialog id="lab" aria-labelledby="labTitle">
+    <button class="close" aria-label="Close playground"><svg><use href="#close"/></svg></button>
+    <div class="lab-top">
+      <h3 id="labTitle">Line studies</h3>
+      <small>Three.js · Canvas 2D</small>
+    </div>
+    <canvas id="sculpture" tabindex="0" aria-label="3D line sculpture. Drag or use the arrow keys to rotate."></canvas>
+    <div class="lab-footer">
+      <div class="lab-tools">
+        <div role="group" aria-label="Shape">
+          <button data-form="wave" aria-pressed="true">Wave</button>
+          <button data-form="knot" aria-pressed="false">Knot</button>
+          <button data-form="bloom" aria-pressed="false">Bloom</button>
+        </div>
+        <label>Speed <input type="range" id="speed" min="0.25" max="2" step="0.25" value="1"></label>
+        <button id="play">Pause</button>
+      </div>
+      <small>Drag or use the arrow keys to rotate</small>
+    </div>
+  </dialog>
   <dialog id="project" aria-labelledby="projectTitle">
     <button class="close" aria-label="Close project"><svg><use href="#close"/></svg></button>
     <div id="projectContent"></div>

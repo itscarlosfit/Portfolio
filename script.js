@@ -72,7 +72,7 @@ loadList('projects', '#cards', projects => {
       card.className = 'card';
       card.setAttribute('aria-haspopup', 'dialog');
       card.innerHTML = `
-        <span class="cover"><img src="${p.image}" alt="" loading="lazy">
+        <span class="cover">${projectCover(p)}
           <svg aria-hidden="true"><use href="#arrow"/></svg>
         </span>
         <strong>${p.title}</strong>
@@ -81,6 +81,16 @@ loadList('projects', '#cards', projects => {
       card.onclick = () => showProject(p);
       return card;
     }));
+  }
+  const featured = $('#featured');
+  const fit = projects.find(p => p.url === featured.href);
+  if (fit) {
+    featured.setAttribute('aria-haspopup', 'dialog');
+    featured.onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      showProject(fit);
+    };
   }
   render('all');
   const filters = $$('.filters button');
@@ -92,18 +102,78 @@ loadList('projects', '#cards', projects => {
   }
 });
 
-function showProject(p) {
-  $('#projectContent').innerHTML = `
-    <h3 id="projectTitle">${p.title}</h3>
-    <p>${p.details}</p>
-    ${p.extra ? '<p>' + p.extra + '</p>' : ''}
-    ${p.illustration ? '<p><small>Cover image is a concept illustration.</small></p>' : ''}
-    ${tags(p.tags)}
-    ${p.demo ? '<video controls playsinline preload="metadata" src="' + p.demo + '"></video>' : ''}
-    ${p.github ? '<a class="btn" href="' + p.github + '">View on GitHub ↗</a>' : ''}`;
-  $('#project').showModal();
+const screenPath = screen => `assets/projects/banafit/${screen[0]}.webp`;
+
+function projectCover(p) {
+  if (!p.screens) return `<img src="${p.image}" alt="" loading="lazy">`;
+  return `<span class="phones">
+    <img src="${screenPath(p.screens[1])}" alt="" loading="lazy">
+    <img src="${p.image}" alt="" loading="lazy">
+  </span>`;
 }
-$('#project').onclose = () => $('#projectContent').replaceChildren();
+
+function showGallery(screens) {
+  const gallery = document.createElement('div');
+  gallery.className = 'gallery';
+  gallery.innerHTML = `
+    <div class="device"><img alt="" draggable="false"></div>
+    <div class="pager">
+      <button aria-label="Previous screenshot">←</button>
+      <div aria-live="polite"></div>
+      <button aria-label="Next screenshot">→</button>
+    </div>`;
+  const image = gallery.querySelector('img');
+  const caption = gallery.querySelector('.pager div');
+  let index = 0;
+  function go(step) {
+    index = (index + step + screens.length) % screens.length;
+    const screen = screens[index];
+    image.src = screenPath(screen);
+    image.alt = screen[2];
+    caption.textContent = `${index + 1} / ${screens.length}  ·  ${screen[1]}`;
+    // Warm the next screen without loading all eight on the landing page.
+    new Image().src = screenPath(screens[(index + 1) % screens.length]);
+  }
+  gallery.querySelector('button:first-child').onclick = () => go(-1);
+  gallery.querySelector('button:last-child').onclick = () => go(1);
+  $('#project').onkeydown = event => {
+    if (event.key === 'ArrowRight') go(1);
+    if (event.key === 'ArrowLeft') go(-1);
+  };
+  let start;
+  image.onpointerdown = event => {
+    start = event.clientX;
+    image.setPointerCapture(event.pointerId);
+  };
+  image.onpointerup = event => {
+    const distance = event.clientX - start;
+    if (Math.abs(distance) > 35) go(distance < 0 ? 1 : -1);
+  };
+  go(0);
+  return gallery;
+}
+
+function showProject(p) {
+  const content = $('#projectContent');
+  content.innerHTML = `
+    <div class="case-copy">
+      ${p.screens ? '<small>iOS preview · Pre-release</small>' : ''}
+      <h3 id="projectTitle">${p.title}</h3>
+      <p>${p.details}</p>
+      ${p.extra ? '<p>' + p.extra + '</p>' : ''}
+      ${tags(p.tags)}
+      ${p.demo ? '<video controls playsinline preload="metadata" src="' + p.demo + '"></video>' : ''}
+      ${p.github ? '<a class="btn" href="' + p.github + '">View on GitHub ↗</a>' : ''}
+      ${p.url ? '<a class="btn" href="' + p.url + '">Visit BanaCode ↗</a>' : ''}
+    </div>`;
+  if (p.screens) content.prepend(showGallery(p.screens));
+  $('#project').showModal();
+  $('#project').scrollTop = 0;
+}
+$('#project').onclose = () => {
+  $('#project').onkeydown = null;
+  $('#projectContent').replaceChildren();
+};
 for (const dialog of $$('dialog')) {
   dialog.querySelector('.close').onclick = () => dialog.close();
   dialog.onclick = e => {

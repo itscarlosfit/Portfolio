@@ -169,3 +169,84 @@ article p+p,dialog p+p {margin-top:14px}
   .intro .btn {margin-right:4px}
 }
 .terrain {mask-image:linear-gradient(90deg,transparent,#000 18% 82%,transparent)}
+
+/* BanaFit iOS gallery */
+.phones,.gallery {background:linear-gradient(145deg,#ffec89 5%,#ffd229 57%,#ffb526)}
+.phones {display:block;aspect-ratio:1.52;position:relative}
+.phones img,.device img {border:solid #161619;background:white;border-radius:14% / 6.5%;aspect-ratio:1206/2622;box-shadow:0 0 0 1px #979799,0 12px 24px #48280042}
+.phones img {width:41%;position:absolute;left:46%;top:14%;transform:rotate(10deg);border-width:4px}
+.phones img+img {left:13%;top:8%;transform:rotate(-10deg)}
+.card:hover .phones img {transform:translate(4%,-4%) rotate(13deg)}
+.card:hover .phones img+img {transform:translate(-4%,-2%) rotate(-13deg)}
+#project:has(.gallery) {padding:0;width:min(94vw,900px);max-height:92dvh}
+#projectContent:has(.gallery) {display:grid;grid-template-columns:44% 56%}
+.gallery {display:grid;place-items:center;align-content:center;gap:20px;padding:30px 0 20px}
+.device img {display:block;width:min(29vw,260px,30vh);border-width:6px;touch-action:pan-y;cursor:grab;user-select:none}
+.device img:active {cursor:grabbing}
+.pager {display:flex;align-items:center;justify-content:center;gap:10px;font-weight:750;color:#171717;font-size:14px}
+.pager div {min-width:155px;text-align:center}
+.pager button,.close {width:40px;height:40px;border-radius:50%;background:var(--paper);color:var(--ink)}
+.pager button {font-size:23px}
+.pager button:hover,.close:hover {background:var(--button);color:white}
+.close {z-index:2}
+.gallery+.case-copy {align-self:center;padding:56px 34px 38px}
+.case-copy small {color:var(--accent);font-weight:700}
+.gallery+.case-copy h3 {font-size:40px;letter-spacing:-.055em}
+@media(max-width:760px) {
+  #projectContent:has(.gallery) {display:block}
+  .gallery+.case-copy {padding:24px}
+  .device img {width:min(57vw,26dvh,245px)}
+  .gallery {padding:24px 0 16px;gap:14px}
+  #project .close {top:10px;right:10px}
+}
+
+/* The static contours remain available if modules cannot load. */
+.waves {display:none;position:absolute;width:132%;aspect-ratio:1.36;height:auto;z-index:-1;pointer-events:none;color:var(--accent);opacity:.72;mask-image:linear-gradient(90deg,transparent,#000 18% 82%,transparent)}
+.live .waves {display:block}
+.live .terrain {display:none}
+.live figure {transform:perspective(950px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) rotate(5deg);transition:transform .32s ease-out}
+.scene-tools:not([hidden]) {display:flex;align-items:center;position:absolute;right:1%;bottom:-64px;border:1px solid var(--line);background:var(--paper);border-radius:30px;box-shadow:0 5px 18px #151c3515;font-size:13px;font-weight:750}
+.scene-tools button {height:42px;display:flex;gap:8px;align-items:center;padding:0 14px;border-radius:30px}
+#launch svg {width:18px;color:var(--accent)}
+#motion {padding:0 12px 0 8px}
+#motion:before {content:"";height:17px;width:1px;background:var(--line);margin-right:2px}
+#motion svg {width:16px;stroke-width:3}
+#lab {width:min(94vw,960px);max-height:94dvh;background:radial-gradient(ellipse at 50% 45%,#1d2846,#0b0d18 70%);color:white;padding:0;border-color:#34384d;overflow:auto}
+#lab h3 {color:white;margin:0;font-size:27px}
+.lab-top {padding:24px 28px 0}
+#lab small {color:#b9c3de;font-weight:550}
+#lab .close {background:#303449;color:white}
+#lab .close:hover {background:#494e64}
+#sculpture {display:block;cursor:grab;touch-action:none;width:100%;height:clamp(260px,56dvh,560px);outline-offset:-4px}
+#sculpture:active {cursor:grabbing}
+.lab-footer {text-align:center;padding:0 12px 20px}
+.lab-tools,.lab-tools label,.lab-tools div {display:flex;gap:18px;align-items:center;justify-content:center}
+.lab-tools {flex-wrap:wrap;font-size:14px;margin-bottom:12px}
+.lab-tools div {gap:2px;border:1px solid #414963;padding:4px;border-radius:24px}
+.lab-tools button {font-weight:700;border-radius:22px;padding:7px 16px}
+.lab-tools button:hover {color:#b4c9ff}
+.lab-tools [aria-pressed=true],.lab-tools [aria-pressed=true]:hover {background:white;color:#10131e}
+#speed {padding:0;width:104px;margin:0;accent-color:#87abff}
+#play {background:#2c3655;min-width:82px}
+@media(max-width:600px){
+  .scene-tools:not([hidden]) {bottom:-56px;right:auto}
+  #home:has(.live) {padding-bottom:90px}
+  .lab-tools {gap:10px}
+  .lab-tools div {flex-basis:100%;max-width:270px}
+  #sculpture {height:clamp(245px,49dvh,440px)}
+}
+@media(prefers-reduced-motion:reduce){.live figure {transition:none}}
+
+.summary a {font-weight:750;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.summary a:hover {color:var(--accent)}
+@media(min-width:601px) and (max-width:960px) {
+  .scene-tools:not([hidden]) {bottom:-59px;right:5%}
+  #home:has(.live) {padding-bottom:88px}
+}
+@media(max-height:550px) and (orientation:landscape) {
+  #sculpture {height:48dvh;min-height:135px}
+  .lab-top {padding-top:10px}
+  .lab-footer {padding-bottom:8px}
+  .lab-tools {margin-bottom:0}
+  .lab-top small,.lab-footer small {display:none}
+}

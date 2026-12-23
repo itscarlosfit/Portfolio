@@ -1,13 +1,12 @@
 [
   {
     "title": "BanaFit",
-    "illustration": true,
     "category": [
       "mobile",
       "ai"
     ],
-    "image": "assets/projects/banafit.svg",
-    "description": "An AI coach for workouts and nutrition on iOS and Android.",
+    "image": "assets/projects/banafit/inicio.webp",
+    "description": "An AI fitness coach for iOS and Android. Explore eight screens from the iOS beta.",
     "details": "I designed BanaFit so that fixed rules determine workout and nutrition plans, while Gemini explains the recommendations. I built authenticated Supabase Edge Functions, database access policies and rate limits to protect the inference workflow.",
     "extra": "I also built a serverless image pipeline with Cloudflare Workers AI and Supabase Storage, integrated native iOS features in Swift and ran beta tests on both platforms.",
     "tags": [
@@ -17,6 +16,49 @@
       "Gemini API",
       "Swift",
       "Cloudflare Workers AI"
+    ],
+    "url": "https://www.banacode.com/banafit",
+    "screens": [
+      [
+        "inicio",
+        "Home",
+        "Today’s workout and weekly streak"
+      ],
+      [
+        "rutina",
+        "Training",
+        "Pull routine with exercises, sets and reps"
+      ],
+      [
+        "series",
+        "Set tracking",
+        "Weight and reps for each dumbbell row set"
+      ],
+      [
+        "descanso",
+        "Recovery",
+        "Rest timer between sets"
+      ],
+      [
+        "nutricion",
+        "Nutrition",
+        "Food diary, daily macros and recipes"
+      ],
+      [
+        "nano",
+        "Nano",
+        "AI coaching chat for workouts and meals"
+      ],
+      [
+        "progreso",
+        "Progress",
+        "Weekly training consistency · Sample data"
+      ],
+      [
+        "medidas",
+        "Measurements",
+        "Weight history and goal · Sample data"
+      ]
     ]
   },
   {
