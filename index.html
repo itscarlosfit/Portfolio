@@ -14,6 +14,15 @@
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-6-6 6 6-6 6"/></symbol>
+    <symbol id="network" viewBox="0 0 24 24"><circle cx="5" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="12" r="3"/><path d="m8 6 8 5m-8 7 8-5M5 8v8"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 9 4v5q0 7-9 11-9-4-9-11V6ZM8 12l3 3 5-6"/></symbol>
+    <symbol id="present" viewBox="0 0 24 24"><path d="M2 3h20M4 3v13h16V3m-8 13v3m-5 3 5-3 5 3M8 12l3-4 3 2 2-3"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h19M6 9q7 19 15-6"/></symbol>
+    <symbol id="cap" viewBox="0 0 24 24"><path d="M1 9l11-6 11 6-11 6Zm5 3v6q6 5 12 0v-6m4-2v7"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
     <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></symbol>
@@ -27,6 +36,7 @@
     </symbol>
   </svg>
   <header>
+    <div class="scroll-meter"></div>
     <div class="wrap bar">
       <a href="#home" class="logo" aria-label="Carlos Negrete home">CN<span>.</span></a>
       <nav id="nav" aria-label="Main">
@@ -48,7 +58,7 @@
         <div class="status">Open to work</div>
         <h1>Carlos Negrete<span>.</span></h1>
         <p class="role">Software Engineer · AI &amp; ML</p>
-        <p class="summary">I automate finance workflows with Python at <b>DYCSI</b>. I also founded <a href="https://www.banacode.com/">BanaCode</a>, where I’m building <a id="featured" href="https://www.banacode.com/banafit">BanaFit</a>, an AI fitness coach for iOS and Android.</p>
+        <p class="summary">I automate finance workflows with Python at <a href="#dycsi">DYCSI</a>. I also founded <a href="https://www.banacode.com/">BanaCode</a>, where I’m building <a id="featured" href="https://www.banacode.com/banafit">BanaFit</a>, an AI fitness coach for iOS and Android.</p>
         <div class="actions">
           <a class="btn primary" href="Carlos-Negrete-Resume.pdf" download>Download CV <svg><use href="#down"/></svg></a>
           <a class="social" href="https://github.com/itscarlosfit" aria-label="GitHub"><svg><use href="#github"/></svg></a>
@@ -83,36 +93,76 @@
     </section>
     <section id="experience" class="wrap block">
       <h2>Experience<span>.</span></h2>
-      <article>
-        <div><h3>CoE AI Intern</h3>DYCSI · Jul 2025 – Present</div>
-        <div>
-          <p>I automate the cleanup and consolidation of invoice, account and analytics data with Python, Pandas, n8n and Google Cloud Run. Finance teams spend less time making recurring manual corrections.</p>
-          <p>I also work with an international team on a credit risk research prototype that combines audio, video and sentiment signals.</p>
-          <p>I secure cloud integrations with Google IAM, service accounts and OIDC, and demonstrate AI agents and LLM tools to business teams, executives and clients.</p>
+      <div class="story">
+        <div class="artwork" aria-hidden="true">
+          <div class="scene neural">
+            <canvas></canvas>
+            <span>01 / 03</span><b>Machine learning</b>
+          </div>
+          <div class="scene studio">
+            <div class="devices">
+              <img loading="lazy" alt="" src="assets/projects/banafit/nutricion.webp">
+              <img loading="lazy" alt="" src="assets/projects/banafit/rutina.webp">
+              <img loading="lazy" alt="" src="assets/projects/banafit/nano.webp">
+            </div>
+            <span>02 / 03</span><b>BanaFit · iOS</b>
+          </div>
+          <div class="scene calculus">
+            <canvas></canvas>
+            <span>03 / 03</span><b>z = sin(x) cos(y)</b>
+          </div>
         </div>
-      </article>
-      <article>
-        <div><h3>Founder &amp; Software Engineer</h3>BanaCode · Jan 2026 – Present</div>
-        <p>I lead development of BanaFit across mobile, backend and cloud services. I design the architecture, document engineering decisions, manage GitHub workflows and coordinate beta testing and releases for iOS and Android.</p>
-      </article>
-      <article>
-        <div><h3>Programming &amp; Mathematics Tutor</h3><a href="https://www.superprof.mx/ir/26133375-94af32">Superprof ↗</a> / tusclases.mx · 2024 – Present</div>
-        <p>I teach around ten students, from beginners writing their first Python programs to university students working through calculus and differential equations.</p>
-      </article>
-      <article>
-        <div><h3>Barista &amp; Developer</h3>La Crepería FD REV · Sep 2022 – Jul 2025</div>
-        <p>Built Check-Me with Python and OpenCV, cutting employee check-in time by 40%. Managed point-of-sale systems and inventory databases.</p>
-      </article>
+        <div class="roles">
+          <article id="dycsi">
+            <div class="company">DYCSI <time>Jul 2025 – Present</time></div>
+            <h3>CoE AI Intern</h3>
+            <p>I build Python workflows that bring invoice, account and analytics data together so finance teams spend less time correcting records by hand.</p>
+            <div class="pipeline" aria-label="Finance automation workflow">
+              <span><svg><use href="#database"/></svg>Source data</span>
+              <svg><use href="#next"/></svg>
+              <span><img src="assets/icons/python.svg" alt="">Python &amp; Pandas</span>
+              <svg><use href="#next"/></svg>
+              <span><img src="assets/icons/googlecloud.svg" alt="">Cloud Run</span>
+            </div>
+            <h4><svg><use href="#network"/></svg>Credit risk research</h4>
+            <p>I work with an international team on a multimodal machine learning prototype. We’re testing how audio, video and sentiment signals can inform credit risk research.</p>
+            <h4><svg><use href="#shield"/></svg>Cloud security &amp; automation</h4>
+            <p>I connect n8n workflows to Google Cloud services using IAM, service accounts and OIDC tokens to control access.</p>
+            <h4><svg><use href="#present"/></svg>AI adoption</h4>
+            <p>I evaluate language models and AI agents, then demonstrate potential uses to business teams, senior leaders and clients.</p>
+          </article>
+          <article id="banacode">
+            <div class="company"><a href="https://www.banacode.com/">BanaCode ↗</a><time>Jan 2026 – Present</time></div>
+            <h3>Founder &amp; Software Engineer</h3>
+            <p>I founded BanaCode to build AI products. My first focus is BanaFit, a fitness app that brings training, nutrition and coaching together on iOS and Android.</p>
+            <h4><svg><use href="#code"/></svg>Product engineering</h4>
+            <p>I own the mobile and cloud architecture, document engineering decisions and coordinate beta testing and releases across both platforms.</p>
+            <div class="tags" data-skills="React Native,TypeScript,Supabase,Swift"></div>
+            <button id="explore-fit" class="btn" aria-haspopup="dialog">Explore BanaFit <svg><use href="#arrow"/></svg></button>
+          </article>
+          <article id="tutoring">
+            <div class="company"><a href="https://www.superprof.mx/ir/26133375-94af32">Superprof ↗</a> &amp; tusclases.mx <time>2024 – Present</time></div>
+            <h3>Online Programming &amp; Math Tutor</h3>
+            <p>I teach around ten students online, from children writing their first lines of code to university students studying differential equations.</p>
+            <h4><svg><use href="#code"/></svg>Python for beginners</h4>
+            <p>I adapt exercises to each learner’s pace, breaking a problem into steps they can translate into Python and test individually.</p>
+            <h4><svg><use href="#chart"/></svg>Algebra, calculus &amp; differential equations</h4>
+            <p>I work through problems with students, connecting algebraic expressions to graphs and explaining how a change in one variable affects another.</p>
+          </article>
+        </div>
+      </div>
     </section>
     <section id="education" class="wrap block">
       <h2>Education<span>.</span></h2>
       <div id="degrees"></div>
       <details open><summary>Technical skills &amp; languages</summary>
-        <article><h3>Programming</h3><p>Python, TypeScript, JavaScript, C++, SQL, Swift</p></article>
-        <article><h3>AI &amp; data</h3><p>Machine learning, Pandas, NumPy, scikit-learn, OpenCV, LLMs, AI agents, Gemini API</p></article>
-        <article><h3>Cloud &amp; backend</h3><p>GCP, Cloud Run, Supabase, Cloudflare Workers AI, n8n, AWS, REST APIs, Google IAM, OIDC, JWT</p></article>
-        <article><h3>Development</h3><p>React Native, React, Node.js, Git, GitHub, ETL</p></article>
-        <article><h3>Languages</h3><p>Spanish (native), English (working proficiency)</p></article>
+        <div class="skill-grid">
+          <article><h3>Programming</h3><div class="tags" data-skills="Python,TypeScript,JavaScript,C++,SQL,Swift"></div></article>
+          <article><h3>AI &amp; data</h3><div class="tags" data-skills="Pandas,NumPy,scikit-learn,OpenCV,LLMs,AI agents,Gemini API"></div></article>
+          <article><h3>Cloud &amp; backend</h3><div class="tags" data-skills="Google Cloud,Cloud Run,Supabase,Cloudflare Workers AI,n8n,AWS,REST APIs,IAM,OIDC,JWT"></div></article>
+          <article><h3>Development</h3><div class="tags" data-skills="React Native,React,Node.js,Git,GitHub,ETL"></div></article>
+        </div>
+        <div class="languages"><svg><use href="#globe"/></svg>Spanish (native) · English (working proficiency)</div>
       </details>
       <details id="certifications"><summary>Certifications &amp; training</summary><div id="credentials"></div></details>
       <details id="courses"><summary>University coursework</summary>
@@ -132,6 +182,7 @@
           <a href="https://www.instagram.com/carlos1058_/">Instagram ↗</a>
         </div>
         <button id="ask">Ask Nami, my AI assistant ↗</button>
+        <canvas class="signature" aria-hidden="true"></canvas>
       </div>
       <form id="contactForm" action="https://formspree.io/f/mdkzdnnw" method="post">
         <label>Name<input name="name" required autocomplete="name"></label>

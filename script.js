@@ -61,8 +61,21 @@ async function loadList(name, target, render) {
   }
 }
 
-const tags = items => '<span class="tags">' + items.map(item =>
-  `<span class="tag">${item}</span>`).join('') + '</span>';
+const icons = {
+  Python:'python', TypeScript:'typescript', JavaScript:'javascript', 'C++':'cplusplus',
+  Swift:'swift', Pandas:'pandas', NumPy:'numpy', 'scikit-learn':'scikitlearn', OpenCV:'opencv',
+  'Google Cloud':'googlecloud', Supabase:'supabase', 'Cloudflare Workers AI':'cloudflare',
+  React:'react', 'React Native':'react', 'Node.js':'nodejs', Git:'git', GitHub:'github'
+};
+function skill(item) {
+  const icon = icons[item];
+  const image = icon ? `<img src="assets/icons/${icon}.svg" alt="">` : '';
+  return `<span class="tag">${image}${item}</span>`;
+}
+const tags = items => `<span class="tags">${items.map(skill).join('')}</span>`;
+for (const group of $$('[data-skills]')) {
+  group.innerHTML = group.dataset.skills.split(',').map(skill).join('');
+}
 
 loadList('projects', '#cards', projects => {
   function render(filter) {
@@ -85,6 +98,7 @@ loadList('projects', '#cards', projects => {
   const featured = $('#featured');
   const fit = projects.find(p => p.url === featured.href);
   if (fit) {
+    $('#explore-fit').onclick = () => showProject(fit);
     featured.setAttribute('aria-haspopup', 'dialog');
     featured.onclick = event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -186,7 +200,7 @@ for (const dialog of $$('dialog')) {
 loadList('education', '#degrees', degrees => {
   $('#degrees').innerHTML = degrees.map(d => `
     <article>
-      <div><h3>${d.title}</h3>${d.period}</div>
+      <div class="degree"><svg aria-hidden="true"><use href="#cap"/></svg><div><h3>${d.title}</h3>${d.period}</div></div>
       <div><b>${d.institution}</b><p>${d.description}</p></div>
     </article>`).join('');
 });

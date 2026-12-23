@@ -84,7 +84,7 @@
     ],
     "image": "assets/projects/checkme.jpg",
     "description": "A computer vision system that cut staff check-in time by 40%.",
-    "details": "While working at La Crepería FD REV, I built an access control system to keep track of staff arrivals and departures. Using Python and OpenCV, I streamlined attendance logging and reduced check-in time by 40%.",
+    "details": "I built an access control system to keep track of staff arrivals and departures. Using Python and OpenCV, I streamlined attendance logging and reduced check-in time by 40%.",
     "tags": [
       "Python",
       "OpenCV"

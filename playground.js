@@ -2,6 +2,8 @@
 // the projected curves crisp on devices without hardware accelerated WebGL.
 import { PerspectiveCamera, Vector3, Matrix4, Euler } from './assets/vendor/three-camera.js';
 
+import { setupScroll } from './scroll.js';
+
 const portrait = document.querySelector('.portrait');
 const lab = document.querySelector('#lab');
 const launch = document.querySelector('#launch');
@@ -21,6 +23,10 @@ const angles = new Euler();
 const rotation = new Matrix4();
 const {sin, cos, PI} = Math;
 const tau = 2 * PI;
+let departure = 0;
+const enableScroll = setupScroll(progress => {
+  departure = progress;
+});
 let form = 'wave';
 let time = 0;
 let paused = reduced.matches;
@@ -67,7 +73,7 @@ function render(canvas) {
   if (interactive) {
     angles.set(pitch + .32*sin(time*.64), yaw + time*.28, .23);
   } else {
-    angles.set(tiltY*.22, tiltX*.09, .025*sin(time*.8));
+    angles.set(tiltY*.22 + departure*1.9, tiltX*.09 - departure*.65, .025*sin(time*.8) + departure*.42);
   }
   transform.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
   transform.multiply(rotation.makeRotationFromEuler(angles));
@@ -127,6 +133,7 @@ document.querySelector('#theme').addEventListener('click', refresh);
 
 function setPaused(value) {
   paused = value;
+  enableScroll(!paused && !reduced.matches);
   play.textContent = paused ? 'Play' : 'Pause';
   motion.setAttribute('aria-label', play.textContent + ' animation');
   motion.querySelector('path').setAttribute('d', paused ? 'M6 4l13 8-13 8Z' : 'M8 5v14M16 5v14');
