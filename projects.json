@@ -119,7 +119,7 @@
     "category": [
       "ai"
     ],
-    "image": "assets/projects/balam-ia.jpg",
+    "image": "assets/web/balam-ia.webp",
     "github": "https://github.com/itscarlosfit/BalamIA",
     "demo": "assets/projects/demo_balamia.mp4",
     "description": "Real-time animal detection and alerts for wildlife monitoring.",
@@ -147,7 +147,7 @@
     "category": [
       "ai"
     ],
-    "image": "assets/projects/checkme.jpg",
+    "image": "assets/web/checkme.webp",
     "description": "A computer vision system that cut staff check-in time by 40%.",
     "tags": [
       "Python",
@@ -172,7 +172,7 @@
     "category": [
       "ai"
     ],
-    "image": "assets/projects/alivia.png",
+    "image": "assets/web/alivia.webp",
     "description": "A machine learning prototype for pancreatic cancer prediction.",
     "tags": [
       "Python",
@@ -197,7 +197,7 @@
     "category": [
       "web"
     ],
-    "image": "assets/projects/amaazona.jpg",
+    "image": "assets/web/amaazona.webp",
     "github": "https://github.com/Miguel281298/Amaazona",
     "description": "A full-stack online shop with user accounts and product management.",
     "tags": [

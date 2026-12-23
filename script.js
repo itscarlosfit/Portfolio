@@ -92,14 +92,28 @@ loadList('projects', '#cards', projects => {
         <strong>${p.title}</strong>
         <span class="description">${p.description}</span>
         ${tags(p.tags.slice(0,3))}
-        <span class="read-case">${t('View case study')} ↗</span>`;
+        <span class="read-case">${t('View case study')}</span>`;
       card.onclick = () => showProject(p);
       return card;
     }));
   }
+  for (const button of $$('[data-study]')) {
+    button.onclick=()=>{
+      const selected=projects.find(p=>p.title===button.dataset.study);
+      if (selected) showProject(selected);
+    };
+  }
   const featured = $('#featured');
   const fit = projects.find(p => p.url === featured.href);
   if (fit) {
+    $('[data-fit]').onclick=()=>{
+      guide.close();
+      showProject(fit);
+      const diagram=$('.architecture');
+      diagram.open=true;
+      diagram.querySelector('summary').focus();
+      diagram.scrollIntoView({block:'center'});
+    };
     const phone = $('.handset img');
     const controls = $$('.screen-controls button');
     let index = 0;
@@ -192,8 +206,8 @@ function showProject(p) {
       ${p.study.map((paragraph,i) => `<h4>${t(['Challenge','Approach','Outcome'][i])}</h4><p>${paragraph}</p>`).join('')}
       ${tags(p.tags)}
       ${p.demo ? '<video controls playsinline preload="metadata" src="' + p.demo + '"></video>' : ''}
-      ${p.github ? '<a class="btn" href="' + p.github + '">View on GitHub ↗</a>' : ''}
-      ${p.url ? '<a class="btn" href="' + p.url + '">Visit BanaCode ↗</a>' : ''}
+      ${p.github ? '<a class="btn" href="' + p.github + '">View on GitHub</a>' : ''}
+      ${p.url ? '<a class="btn" href="' + p.url + '">Visit BanaCode</a>' : ''}
     </div>`;
   if (p.interactive === 'maze') {
     const demo = document.createElement('button');
@@ -209,7 +223,11 @@ function showProject(p) {
     content.querySelector('.case-copy').append(demo);
   }
   translatePage(content);
-  if (p.screens) content.prepend(showGallery(p.screens));
+  if (p.screens) {
+    content.prepend(showGallery(p.screens));
+    content.querySelector('.tags').after(architecture());
+  }
+  recordEvent('project-'+p.title.toLowerCase());
   $('#project').showModal();
   $('#project').scrollTop = 0;
 }
@@ -240,7 +258,7 @@ loadList('certifications', '#credentials', credentials => {
     const linkText = c.url.includes('/certificate/') ? 'View certificate' : 'Course page';
     return `<article>
       <div><h3>${c.title}</h3>${c.platform} · ${t(training ? 'In progress' : c.date)}
-        <p><a href="${c.url}">${t(linkText)} ↗</a></p>
+        <p><a href="${c.url}">${t(linkText)}</a></p>
       </div>
       <div><img loading="lazy" src="${c.badge}" alt="">${tags(c.skills)}</div>
     </article>`;
@@ -257,7 +275,7 @@ loadList('courses', '#subjects', courses => {
     if (!repo) return '';
     const label = t(c.related ? 'Related code' : 'Course project');
     return `<a class="repo-link" href="https://github.com/itscarlosfit/${repo}">
-      <svg aria-hidden="true"><use href="#github"/></svg>${label} ↗</a>`;
+      <svg aria-hidden="true"><use href="#github-icon"/></svg>${label}</a>`;
   }
   function render() {
     const displayed = select.value ? [select.value] : years;
@@ -286,6 +304,7 @@ $('#contactForm').onsubmit = async e => {
       method:'POST', body:new FormData(form), headers:{Accept:'application/json'}
     });
     if (!response.ok) throw new Error(response.status);
+    recordEvent('contact-sent');
     location.href = 'thanks.html';
   } catch {
     status.textContent = t('Could not send. Please try again or email me directly.');
@@ -293,35 +312,85 @@ $('#contactForm').onsubmit = async e => {
   }
 };
 
-$('#ask').onclick = () => $('#chat').showModal();
-$('#chat form').onsubmit = async e => {
-  e.preventDefault();
-  const input = $('#chat input');
-  const button = $('#chat form button');
-  const message = input.value.trim();
-  if (!message || button.disabled) return;
-  const question = document.createElement('p');
-  question.className = 'question';
-  question.textContent = message;
-  const answer = document.createElement('p');
-  answer.textContent = t('Thinking…');
-  $('#messages').append(question, answer);
-  answer.scrollIntoView();
-  input.value = '';
-  button.disabled = true;
-  try {
-    const response = await fetch('https://portfolio-backend-t6dn.onrender.com/chat', {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({message}), signal:AbortSignal.timeout(30000)
-    });
-    if (!response.ok) throw new Error(response.status);
-    const data = await response.json();
-    if (!data.reply) throw new Error('Missing reply');
-    answer.textContent = data.reply;
-  } catch {
-    answer.textContent = t('Nami is unavailable. Please use the contact form or email Carlos.');
-  } finally {
-    button.disabled = false;
-    if ($('#chat').open) answer.scrollIntoView({block:'nearest'});
+const guide = $('#nano-guide');
+const search = $('#command');
+const choices = [...$$('.shortcuts a,.shortcuts button')];
+const normalized = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function filterCommands() {
+  for (const choice of choices) {
+    choice.hidden=!normalized(choice.textContent).includes(normalized(search.value.trim()));
   }
-};
+  $('.shortcuts p').hidden=choices.some(choice=>!choice.hidden);
+}
+function openGuide() {
+  search.value='';
+  filterCommands();
+  guide.showModal();
+  guide.scrollTop=0;
+  if (matchMedia('(pointer:fine)').matches) search.focus({preventScroll:true});
+}
+$('#nano').onclick=$('#ask').onclick=openGuide;
+search.oninput=filterCommands;
+document.addEventListener('keydown',event=>{
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase()==='k') {
+    event.preventDefault();
+    if (guide.open) guide.close();
+    else if (!$('dialog[open]')) openGuide();
+  }
+});
+guide.addEventListener('keydown',event=>{
+  const options=choices.filter(choice=>!choice.hidden);
+  if (!options.length) return;
+  if (event.key==='Enter' && event.target===search) {
+    event.preventDefault();
+    options[0].click();
+  }
+  if (event.key==='ArrowDown' || event.key==='ArrowUp') {
+    event.preventDefault();
+    const items=[search,...options];
+    const index=Math.max(0,items.indexOf(event.target));
+    items[(index+(event.key==='ArrowDown' ? 1 : -1)+items.length)%items.length].focus();
+  }
+});
+for (const link of $$('.shortcuts a')) link.onclick=()=>guide.close();
+for (const button of $$('[data-recruiter]')) {
+  button.onclick=()=>{
+    guide.close();
+    $('#recruiter').showModal();
+    $('#recruiter').scrollTop=0;
+    recordEvent('recruiter-view');
+  };
+}
+
+function architecture() {
+  const flow = document.createElement('details');
+  flow.className='architecture';
+  flow.innerHTML=`
+    <summary>${t('Explore the architecture')}</summary>
+    <div class="flow">
+      <button aria-pressed="true">React Native</button>
+      <svg><use href="#down"/></svg>
+      <button aria-pressed="false">Supabase Edge Functions</button>
+      <svg><use href="#down"/></svg>
+      <div><button aria-pressed="false">${t('Plan rules')}</button>
+      <button aria-pressed="false">Gemini</button>
+      <button aria-pressed="false">Workers AI</button></div>
+    </div>
+    <p role="status"></p>`;
+  const descriptions=[
+    'The iOS and Android app brings workouts, food logs and coaching into one interface.',
+    'Authenticated functions check access and limit requests before calling cloud services.',
+    'Fixed rules calculate workouts and nutrition targets so the same inputs produce consistent plans.',
+    'Gemini explains the plan in natural language. The rules keep control of the targets.',
+    'Cloudflare Workers AI generates images, which are stored in Supabase Storage.'
+  ];
+  const buttons=[...flow.querySelectorAll('button')];
+  buttons.forEach((button,index)=>{
+    button.onclick=()=>{
+      for (const other of buttons) other.setAttribute('aria-pressed',other===button);
+      flow.querySelector('p').textContent=t(descriptions[index]);
+    };
+  });
+  buttons[0].click();
+  return flow;
+}

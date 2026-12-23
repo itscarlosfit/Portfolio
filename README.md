@@ -28,7 +28,7 @@ corresponde al conjunto de prueba y no garantiza la precisión de dibujos nuevos
 
 El detector de objetos se carga solo al analizar la foto o activar la cámara.
 Los fotogramas y dibujos se procesan localmente. El formulario de contacto y
-el chat Nami usan servicios externos independientes.
+el registro de actividad de GitHub usan servicios externos. NANO es una guía local sin backend de chat.
 
 ## Dependencias
 
@@ -47,3 +47,31 @@ La demo del laberinto en `maze.js` adapta [RL-Labyrinth](https://github.com/itsc
 a una cuadrícula editable de 8 × 8 en JavaScript. Conserva los valores de
 aprendizaje, descuento, exploración y recompensas del original. Limita cada
 episodio a 256 pasos y verifica que la meta sea accesible antes de entrenar.
+
+## Guía y navegación
+
+NANO adapta la guía y la mascota de BanaCode. Se abre con el botón amarillo,
+Ctrl+K o ⌘K. Usa las flechas para navegar, Enter para elegir y Esc para salir.
+La vista para reclutadores reúne experiencia, idiomas, disponibilidad, CV y
+tres casos de estudio. En BanaFit, abre el diagrama y elige cada componente.
+
+## Datos públicos y analítica opcional
+
+GitHub Live consulta los repositorios públicos de `itscarlosfit` y busca los
+commits públicos indexados por autor cuando la sección se aproxima a la pantalla.
+Los resultados se guardan durante 15 minutos en ese navegador. Si la API falla,
+se identifica la copia de respaldo de `github.json` con su fecha. El gráfico
+cuenta repositorios por lenguaje principal y excluye forks y entradas sin clasificar.
+
+La analítica está desactivada. Para usar GoatCounter, asigna a `analyticsSite`
+en `insights.js` el subdominio público de la cuenta, sin URL ni claves.
+El sitio de producción registra vistas, aperturas de proyectos y del resumen
+profesional, clics de descarga y envíos de contacto aceptados. Respeta las
+preferencias Do Not Track y Global Privacy Control. No envía el contenido
+de mensajes ni el texto de búsquedas a la herramienta de analítica.
+
+## GitHub Pages
+
+La URL canónica, el mapa del sitio y la tarjeta para redes sociales apuntan a
+https://itscarlosfit.github.io/Portfolio/. La imagen es `assets/web/share.jpg`.
+El archivo `.nojekyll` permite publicar los archivos estáticos directamente.
